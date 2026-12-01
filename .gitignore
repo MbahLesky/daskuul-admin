@@ -1,0 +1,26 @@
+# dependencies and builds
+node_modules/
+build/
+dist/
+.gradle/
+*.apk
+*.aab
+
+# secrets and local config (never commit)
+.env
+.env.*
+serviceAccount*.json
+*.keystore
+*.jks
+key.properties
+
+# firebase local state
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# os and editors
+.DS_Store
+.idea/
+.vscode/

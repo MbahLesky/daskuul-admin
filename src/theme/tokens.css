@@ -1,0 +1,111 @@
+/* GENERATED FROM platform/design/tokens.json — DO NOT EDIT BY HAND */
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/PlusJakartaSans-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/Inter-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/Inter-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/Inter-SemiBold.ttf') format('truetype');
+}
+
+:root {
+  --color-background: 247 249 252;
+  --color-surface: 255 255 255;
+  --color-muted-surface: 238 242 246;
+  --color-border: 221 227 238;
+  --color-text: 16 24 40;
+  --color-text-muted: 71 84 103;
+  --color-primary: 30 79 216;
+  --color-on-primary: 255 255 255;
+  --color-primary-hover: 26 66 181;
+  --color-primary-pressed: 21 53 144;
+  --color-primary-soft: 232 238 253;
+  --color-on-primary-soft: 16 24 40;
+  --color-primary-disabled: 169 189 240;
+  --color-success: 21 128 61;
+  --color-on-success: 255 255 255;
+  --color-success-soft: 230 244 234;
+  --color-on-success-soft: 0 57 22;
+  --color-warning: 180 83 9;
+  --color-on-warning: 255 255 255;
+  --color-warning-soft: 255 237 229;
+  --color-on-warning-soft: 83 34 0;
+  --color-error: 180 35 24;
+  --color-on-error: 255 255 255;
+  --color-error-soft: 255 237 234;
+  --color-on-error-soft: 105 0 1;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --radius-sm: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --sidebar-width: 260px;
+  --touch-target-min: 48px;
+  --motion-state-change: 100ms;
+  --motion-surface-enter: 200ms;
+}
+
+.dark {
+  --color-background: 11 18 32;
+  --color-surface: 18 27 46;
+  --color-muted-surface: 26 36 58;
+  --color-border: 36 48 74;
+  --color-text: 230 235 245;
+  --color-text-muted: 154 167 192;
+  --color-primary: 108 147 255;
+  --color-on-primary: 11 18 32;
+  --color-primary-hover: 134 166 255;
+  --color-primary-pressed: 85 124 235;
+  --color-primary-soft: 26 39 68;
+  --color-on-primary-soft: 230 235 245;
+  --color-primary-disabled: 52 71 115;
+  --color-success: 74 222 128;
+  --color-on-success: 5 46 22;
+  --color-success-soft: 17 45 31;
+  --color-on-success-soft: 134 239 172;
+  --color-warning: 251 191 36;
+  --color-on-warning: 69 26 3;
+  --color-warning-soft: 49 33 15;
+  --color-on-warning-soft: 252 211 77;
+  --color-error: 248 113 113;
+  --color-on-error: 69 10 10;
+  --color-error-soft: 53 22 26;
+  --color-on-error-soft: 252 165 165;
+}
