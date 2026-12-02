@@ -7,9 +7,12 @@ import {
   KeyRound,
   Search,
   Upload,
+  Users,
   X,
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { FlowSteps } from '../components/FlowSteps';
+import { PageHeader } from '../components/PageHeader';
 import { StatusChip } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -309,10 +312,39 @@ export function UsersPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-space-xs">
-        <h1 className="font-heading text-heading-xl text-text">{strings.users.title}</h1>
-        <p className="text-body-md text-text-muted">{strings.users.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={Users}
+        title={strings.users.title}
+        subtitle={strings.users.subtitle}
+      />
+
+      <FlowSteps
+        ariaLabel={strings.flows.usersAria}
+        steps={[
+          {
+            number: 1,
+            title: strings.flows.users[0].title,
+            description: strings.flows.users[0].description,
+            status: activeTab === 'students' ? 'current' : 'done',
+            onClick: () => handleTabChange('students'),
+          },
+          {
+            number: 2,
+            title: strings.flows.users[1].title,
+            description: strings.flows.users[1].description,
+            status: activeTab === 'parents' ? 'current' : 'upcoming',
+            onClick: () => handleTabChange('parents'),
+          },
+          {
+            number: 3,
+            title: strings.flows.users[2].title,
+            description: strings.flows.users[2].description,
+            status:
+              activeTab === 'requests' || pendingRequests.length > 0 ? 'current' : 'upcoming',
+            onClick: () => handleTabChange('requests'),
+          },
+        ]}
+      />
 
       {/* 4 Tabs matching A09 */}
       <div className="flex flex-wrap gap-space-sm">

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Palette, Settings, UserCircle } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { useAuth } from '../context/AuthContext';
 import { useSchools } from '../context/SchoolContext';
 import { saveSchoolSettings } from '../firebase/adminOps';
 import type { AuditActor } from '../firebase/batch';
-import { firebaseProjectId, useEmulators } from '../firebase/config';
+import { useEmulators } from '../firebase/config';
 import { useSchoolWorkspace } from '../hooks/useSchoolWorkspace';
 import { strings } from '../strings/en';
 import { DEFAULT_SCHOOL_SETTINGS } from '../types/converters';
@@ -80,15 +81,19 @@ export function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <h1 className="font-heading text-heading-xl text-text">{strings.nav.settings}</h1>
+      <PageHeader
+        icon={Settings}
+        title={strings.nav.settings}
+        subtitle={strings.schoolSettings.subtitle}
+      />
 
       {workspace.school ? (
-        <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-lg">
+        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-lg">
           <div className="flex flex-col gap-space-xs">
             <h2 className="font-heading text-heading-md text-text">
               {strings.schoolSettings.title}
             </h2>
-            <p className="text-body-md text-text-muted">{strings.schoolSettings.subtitle}</p>
+            <p className="text-body-md text-text-muted">{workspace.school.name}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
@@ -159,7 +164,10 @@ export function SettingsPage() {
             </span>
             <div className="flex flex-wrap gap-space-md">
               {ALL_ASSESSMENT_TYPES.map((type) => (
-                <label key={type} className="flex items-center gap-space-sm cursor-pointer">
+                <label
+                  key={type}
+                  className="flex items-center gap-space-sm cursor-pointer px-space-md py-space-sm rounded-control bg-background border border-border"
+                >
                   <input
                     type="checkbox"
                     disabled={!canWrite}
@@ -210,35 +218,46 @@ export function SettingsPage() {
         </section>
       ) : null}
 
-      <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
-        <div className="flex flex-col gap-space-xs">
-          <h2 className="font-heading text-heading-md text-text">{strings.theme.label}</h2>
-          <p className="text-body-md text-text-muted">{strings.theme.description}</p>
-        </div>
-        <div>
-          <ThemeSwitcher />
-        </div>
-      </section>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+          <div className="flex items-start gap-space-sm">
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <Palette className="w-space-md h-space-md" />
+            </div>
+            <div className="flex flex-col gap-space-xs">
+              <h2 className="font-heading text-heading-md text-text">{strings.theme.label}</h2>
+              <p className="text-body-md text-text-muted">{strings.theme.description}</p>
+            </div>
+          </div>
+          <div>
+            <ThemeSwitcher />
+          </div>
+        </section>
 
-      <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
-        <h2 className="font-heading text-heading-md text-text">
-          {strings.shell.accountSectionTitle}
-        </h2>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-          <div>
-            <dt className="text-label-md text-text-muted">{strings.shell.signedInAs}</dt>
-            <dd className="text-body-medium text-text">{profile?.displayName ?? ''}</dd>
-            <dd className="text-label-md text-text-muted">{profile?.email ?? ''}</dd>
+        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+          <div className="flex items-start gap-space-sm">
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <UserCircle className="w-space-md h-space-md" />
+            </div>
+            <div className="flex flex-col gap-space-xs">
+              <h2 className="font-heading text-heading-md text-text">
+                {strings.shell.accountSectionTitle}
+              </h2>
+              <p className="text-body-medium text-text">{profile?.displayName ?? ''}</p>
+              <p className="text-label-md text-text-muted">{profile?.email ?? ''}</p>
+              {useEmulators ? (
+                <p className="text-label-md text-text-muted">{strings.common.emulatorMode}</p>
+              ) : null}
+            </div>
           </div>
-          <div>
-            <dt className="text-label-md text-text-muted">{strings.shell.projectLabel}</dt>
-            <dd className="text-body-medium text-text">{firebaseProjectId}</dd>
-            {useEmulators ? (
-              <dd className="text-label-md text-text-muted">{strings.common.emulatorMode}</dd>
-            ) : null}
-          </div>
-        </dl>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

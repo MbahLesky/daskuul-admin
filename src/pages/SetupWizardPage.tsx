@@ -6,11 +6,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ListChecks,
   Plus,
   Trash2,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { CsvImportWizard, type AnyValidatedRow } from '../components/CsvImportWizard';
+import { PageHeader } from '../components/PageHeader';
 import { RegisterSchoolForm } from '../components/RegisterSchoolForm';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -932,16 +934,11 @@ export function SetupWizardPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      {/* Top breadcrumb & heading matching A02 */}
-      <div className="flex flex-col gap-space-xs">
-        <p className="text-label-md text-text-muted">
-          <span className="text-text">{strings.setup.eyebrow}</span>
-          {' · '}
-          {activeSchool.schoolName}
-        </p>
-        <h1 className="font-heading text-heading-xl text-text">{currentStepInfo.title}</h1>
-        <p className="text-body-md text-text-muted">{currentStepInfo.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={ListChecks}
+        title={currentStepInfo.title}
+        subtitle={currentStepInfo.subtitle}
+      />
 
       {writeBlockedReason ? (
         <div

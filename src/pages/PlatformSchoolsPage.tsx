@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Building2 } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
 import { StatusChip } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -99,10 +100,11 @@ export function PlatformSchoolsPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-space-xs">
-        <h1 className="font-heading text-heading-xl text-text">{strings.platformAdmin.title}</h1>
-        <p className="text-body-md text-text-muted">{strings.platformAdmin.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={Building2}
+        title={strings.platformAdmin.title}
+        subtitle={strings.platformAdmin.subtitle}
+      />
 
       {/* Counts KPIs */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-space-md">

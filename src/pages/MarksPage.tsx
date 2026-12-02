@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, AlertTriangle, Lock, Unlock, X } from 'lucide-react';
+import { AlertCircle, AlertTriangle, Edit3, Lock, Unlock, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { FlowSteps } from '../components/FlowSteps';
+import { PageHeader } from '../components/PageHeader';
 import { StatusChip, type ChipTone } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -415,13 +417,48 @@ export function MarksPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-space-xs">
-        <h1 className="font-heading text-heading-xl text-text">{strings.marks.title}</h1>
-        <p className="text-body-md text-text-muted">{strings.marks.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={Edit3}
+        title={strings.marks.title}
+        subtitle={strings.marks.subtitle}
+        actions={
+          <button
+            type="button"
+            disabled={!canWrite || assignedClassSubjects.length === 0}
+            onClick={openNewOnBehalfModal}
+            className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg transition-colors duration-state-change"
+          >
+            {strings.marks.enterOnBehalfButton}
+          </button>
+        }
+      />
 
-      {/* Filters & Enter on behalf toolbar matching A11 */}
-      <div className="flex flex-wrap items-end justify-between gap-space-md">
+      <FlowSteps
+        ariaLabel={strings.flows.marksAria}
+        steps={[
+          {
+            number: 1,
+            title: strings.flows.marks[0].title,
+            description: strings.flows.marks[0].description,
+            status: 'current',
+          },
+          {
+            number: 2,
+            title: strings.flows.marks[1].title,
+            description: strings.flows.marks[1].description,
+            status: 'upcoming',
+          },
+          {
+            number: 3,
+            title: strings.flows.marks[2].title,
+            description: strings.flows.marks[2].description,
+            status: 'upcoming',
+          },
+        ]}
+      />
+
+      {/* Filters toolbar */}
+      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm flex flex-wrap items-end justify-between gap-space-md">
         <div className="flex flex-wrap items-end gap-space-sm">
           <div className="flex flex-col gap-space-xs">
             <label htmlFor="marks-period" className="text-label-md text-text-muted">
@@ -431,7 +468,7 @@ export function MarksPage() {
               id="marks-period"
               value={sequenceFilter}
               onChange={(e) => setSequenceFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="">{strings.common.all}</option>
               {(activeYear?.sequences ?? []).map((s) => (
@@ -450,7 +487,7 @@ export function MarksPage() {
               id="marks-class"
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="">{strings.users.allClasses}</option>
               {workspace.classes.map((c) => (
@@ -469,7 +506,7 @@ export function MarksPage() {
               id="marks-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as MarksFilterStatus)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="all">{strings.marks.allStatuses}</option>
               <option value="submitted">{strings.dashboard.statuses.submitted}</option>
@@ -479,15 +516,6 @@ export function MarksPage() {
             </select>
           </div>
         </div>
-
-        <button
-          type="button"
-          disabled={!canWrite || assignedClassSubjects.length === 0}
-          onClick={openNewOnBehalfModal}
-          className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted text-label-lg transition-colors duration-state-change"
-        >
-          {strings.marks.enterOnBehalfButton}
-        </button>
       </div>
 
       {/* Assessments Table */}
@@ -505,10 +533,10 @@ export function MarksPage() {
           }
         />
       ) : (
-        <div className="bg-surface border border-border rounded-card overflow-x-auto">
+        <div className="bg-surface border border-border rounded-card shadow-sm overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-background border-b border-border">
+              <tr className="bg-muted-surface/60 border-b border-border">
                 <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
                   {strings.marks.columns.className}
                 </th>

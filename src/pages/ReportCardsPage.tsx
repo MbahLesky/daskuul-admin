@@ -9,6 +9,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { FlowSteps } from '../components/FlowSteps';
+import { PageHeader } from '../components/PageHeader';
 import { StatusChip } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -661,12 +663,46 @@ export function ReportCardsPage() {
     );
   }
 
+  const hasGeneratedCards = currentPeriodCards.length > 0;
+  const hasPublishedPeriodCards = currentPeriodCards.some((c) => c.status === 'published');
+
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-space-xs">
-        <h1 className="font-heading text-heading-xl text-text">{strings.reportCards.title}</h1>
-        <p className="text-body-md text-text-muted">{strings.reportCards.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={FileText}
+        title={strings.reportCards.title}
+        subtitle={strings.reportCards.subtitle}
+      />
+
+      {activeYear && workspace.classes.length > 0 ? (
+        <FlowSteps
+          ariaLabel={strings.flows.reportCardsAria}
+          steps={[
+            {
+              number: 1,
+              title: strings.flows.reportCards[0].title,
+              description: strings.flows.reportCards[0].description,
+              status: selectedClassId ? 'done' : 'current',
+            },
+            {
+              number: 2,
+              title: strings.flows.reportCards[1].title,
+              description: strings.flows.reportCards[1].description,
+              status: hasGeneratedCards ? 'done' : selectedClassId ? 'current' : 'upcoming',
+            },
+            {
+              number: 3,
+              title: strings.flows.reportCards[2].title,
+              description: strings.flows.reportCards[2].description,
+              status: hasPublishedPeriodCards
+                ? 'done'
+                : hasGeneratedCards
+                  ? 'current'
+                  : 'upcoming',
+            },
+          ]}
+        />
+      ) : null}
 
       {!activeYear || workspace.classes.length === 0 ? (
         <EmptyState

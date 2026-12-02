@@ -2,12 +2,19 @@ import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
-  FileSpreadsheet,
-  ListChecks,
+  CheckCircle2,
+  ClipboardCheck,
+  Edit3,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
   Plus,
   Radio,
+  Users,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { FlowSteps } from '../components/FlowSteps';
+import { PageHeader } from '../components/PageHeader';
 import { RegisterSchoolForm } from '../components/RegisterSchoolForm';
 import { StatusChip, type ChipTone } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
@@ -16,6 +23,7 @@ import { useSchoolOps } from '../hooks/useSchoolOps';
 import { useSchoolWorkspace } from '../hooks/useSchoolWorkspace';
 import { strings } from '../strings/en';
 import type { AssessmentDoc, SequenceConfig } from '../types/models';
+import { formatAuditAction } from '../utils/formatAuditAction';
 
 type MatrixCellStatus = 'notStarted' | 'draft' | 'submitted' | 'unlocked' | 'overdue';
 
@@ -91,7 +99,6 @@ export function DashboardPage() {
     [activeYear, todayIso]
   );
 
-  // Top-level subjects shown as matrix columns
   const topSubjects = useMemo(
     () => workspace.subjects.filter((s) => !s.parentSubjectId),
     [workspace.subjects]
@@ -106,7 +113,6 @@ export function DashboardPage() {
     [workspace.teachers]
   );
 
-  // Attendance sessions submitted today
   const todaySessions = useMemo(
     () => ops.attendanceSessions.filter((s) => s.date === todayIso),
     [ops.attendanceSessions, todayIso]
@@ -117,7 +123,6 @@ export function DashboardPage() {
   );
   const expectedTodayCount = Math.max(workspace.classes.length, todaySessions.length);
 
-  // Matrix rows & overdue list
   const matrixData = useMemo(() => {
     const seqId = currentSequence?.id ?? null;
     const deadline = currentSequence?.markDeadline ?? null;
@@ -223,47 +228,45 @@ export function DashboardPage() {
     year: 'numeric',
   });
 
+  const isSetupDone =
+    workspace.classes.length > 0 &&
+    workspace.subjects.length > 0 &&
+    activeStudentsCount > 0;
+  const hasPublishedCards = ops.reportCards.some((rc) => rc.status === 'published');
+
   return (
     <div className="flex flex-col gap-space-lg">
-      {/* Header matching A08 */}
-      <div className="flex flex-wrap items-end justify-between gap-space-md">
-        <div className="flex flex-col gap-space-xs">
-          <h1 className="font-heading text-heading-xl text-text">{strings.dashboard.title}</h1>
-          <p className="text-body-md text-text-muted">
-            {todayDisplay}
-            {currentSequence
-              ? ` · ${strings.setup.yearStep.sequencePrefix} ${currentSequence.order}`
-              : ''}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-space-sm">
-          <button
-            type="button"
-            onClick={() => navigate('/setup')}
-            className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-md transition-colors duration-state-change"
-          >
-            <ListChecks className="w-space-md h-space-md" aria-hidden="true" />
-            <span>{strings.shell.openSetupWizard}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/csv')}
-            className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-md transition-colors duration-state-change"
-          >
-            <FileSpreadsheet className="w-space-md h-space-md" aria-hidden="true" />
-            <span>{strings.shell.openCsvTools}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowRegisterForm((v) => !v)}
-            className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-text-muted hover:text-text inline-flex items-center gap-space-xs text-label-md transition-colors duration-state-change"
-          >
-            <Plus className="w-space-md h-space-md" aria-hidden="true" />
-            <span>{strings.shell.registerAnotherSchool}</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        icon={LayoutDashboard}
+        title={strings.dashboard.title}
+        subtitle={`${todayDisplay}${
+          currentSequence
+            ? ` · ${strings.setup.yearStep.sequencePrefix} ${currentSequence.order}`
+            : ''
+        }`}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => setShowRegisterForm((v) => !v)}
+              className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-text-muted hover:text-text hover:bg-muted-surface inline-flex items-center gap-space-xs text-label-md transition-colors duration-state-change"
+            >
+              <Plus className="w-space-md h-space-md" aria-hidden="true" />
+              <span>{strings.shell.registerAnotherSchool}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(isSetupDone ? '/report-cards' : '/setup')}
+              className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change"
+            >
+              <FileText className="w-space-md h-space-md" aria-hidden="true" />
+              <span>
+                {isSetupDone ? strings.flows.openReportCards : strings.shell.openSetupWizard}
+              </span>
+            </button>
+          </>
+        }
+      />
 
       {activeSchool.schoolStatus !== 'active' ? (
         <div
@@ -290,10 +293,54 @@ export function DashboardPage() {
         <RegisterSchoolForm onRegistered={() => setShowRegisterForm(false)} />
       ) : null}
 
-      {/* 4 KPI Cards matching A08 */}
+      {/* Simple 3-step school workflow guide */}
+      <FlowSteps
+        ariaLabel={strings.flows.dashboardAria}
+        steps={[
+          {
+            number: 1,
+            title: strings.flows.dashboard[0].title,
+            description: strings.flows.dashboard[0].description,
+            status: isSetupDone ? 'done' : 'current',
+            onClick: () => navigate('/setup'),
+          },
+          {
+            number: 2,
+            title: strings.flows.dashboard[1].title,
+            description: strings.flows.dashboard[1].description,
+            status: !isSetupDone
+              ? 'upcoming'
+              : matrixData.submittedPercent === 100
+                ? 'done'
+                : 'current',
+            onClick: () => navigate('/marks'),
+          },
+          {
+            number: 3,
+            title: strings.flows.dashboard[2].title,
+            description: strings.flows.dashboard[2].description,
+            status: hasPublishedCards
+              ? 'done'
+              : isSetupDone && matrixData.submittedPercent === 100
+                ? 'current'
+                : 'upcoming',
+            onClick: () => navigate('/report-cards'),
+          },
+        ]}
+      />
+
+      {/* 4 KPI Cards with icon badges and visual progress */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-        <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-xs">
-          <span className="text-label-md text-text-muted">{strings.dashboard.studentsKpi}</span>
+        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-sm">
+            <span className="text-label-md text-text-muted">{strings.dashboard.studentsKpi}</span>
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <GraduationCap className="w-space-md h-space-md" />
+            </div>
+          </div>
           <span className="font-heading text-heading-xl text-text tabular-nums">
             {activeStudentsCount}
           </span>
@@ -302,8 +349,16 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-xs">
-          <span className="text-label-md text-text-muted">{strings.dashboard.teachersKpi}</span>
+        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-sm">
+            <span className="text-label-md text-text-muted">{strings.dashboard.teachersKpi}</span>
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <Users className="w-space-md h-space-md" />
+            </div>
+          </div>
           <span className="font-heading text-heading-xl text-text tabular-nums">
             {activeTeachersCount}
           </span>
@@ -312,10 +367,18 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-xs">
-          <span className="text-label-md text-text-muted">
-            {strings.dashboard.attendanceTodayKpi}
-          </span>
+        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-sm">
+            <span className="text-label-md text-text-muted">
+              {strings.dashboard.attendanceTodayKpi}
+            </span>
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-success-soft text-success flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <ClipboardCheck className="w-space-md h-space-md" />
+            </div>
+          </div>
           <span className="font-heading text-heading-xl text-text tabular-nums">
             {submittedTodayCount} / {expectedTodayCount}
           </span>
@@ -324,29 +387,45 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-xs">
-          <span className="text-label-md text-text-muted">
-            {strings.dashboard.marksSubmittedKpi}
-          </span>
+        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-sm">
+            <span className="text-label-md text-text-muted">
+              {strings.dashboard.marksSubmittedKpi}
+            </span>
+            <div
+              className="w-space-xl h-space-xl rounded-control bg-warning-soft text-warning flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <Edit3 className="w-space-md h-space-md" />
+            </div>
+          </div>
           <span className="font-heading text-heading-xl text-text tabular-nums">
             {matrixData.submittedPercent}%
           </span>
-          <span className="text-label-md text-text-muted">
-            {currentSequence
-              ? `${strings.setup.yearStep.sequencePrefix} ${currentSequence.order}`
-              : strings.common.dash}
-          </span>
+          <div className="flex flex-col gap-space-xs">
+            <div className="w-full h-space-xs rounded-pill bg-muted-surface overflow-hidden">
+              <div
+                className="h-full rounded-pill bg-primary transition-all duration-surface-enter"
+                style={{ width: `${matrixData.submittedPercent}%` }}
+              />
+            </div>
+            <span className="text-label-md text-text-muted">
+              {currentSequence
+                ? `${strings.setup.yearStep.sequencePrefix} ${currentSequence.order}`
+                : strings.common.dash}
+            </span>
+          </div>
         </article>
       </section>
 
       {/* Main Grid: Marks by class matrix (left 8 cols) + Needs attention (right 4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
-        <section className="lg:col-span-8 bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+        <section className="lg:col-span-8 bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
           <div className="flex items-center justify-between gap-space-md">
             <h2 className="font-heading text-heading-md text-text">
               {strings.dashboard.marksByClassTitle}
             </h2>
-            <span className="inline-flex items-center gap-space-xs text-label-md text-success">
+            <span className="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-pill bg-success-soft text-on-success-soft text-label-md">
               <Radio className="w-space-md h-space-md" aria-hidden="true" />
               <span>{strings.common.liveStatus}</span>
             </span>
@@ -363,8 +442,8 @@ export function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-border">
-                    <th scope="col" className="py-space-sm pr-space-md text-label-md text-text-muted">
+                  <tr className="bg-muted-surface/60 border-b border-border">
+                    <th scope="col" className="py-space-sm px-space-sm text-label-md text-text-muted">
                       {strings.marks.columns.className}
                     </th>
                     {topSubjects.map((sub) => (
@@ -380,8 +459,11 @@ export function DashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {matrixData.rows.map(({ classDoc, cells }) => (
-                    <tr key={classDoc.id}>
-                      <td className="py-space-md pr-space-md text-body-medium text-text whitespace-nowrap">
+                    <tr
+                      key={classDoc.id}
+                      className="hover:bg-primary-soft/20 transition-colors duration-state-change"
+                    >
+                      <td className="py-space-md px-space-sm text-body-medium text-text whitespace-nowrap">
                         {classDoc.name}
                       </td>
                       {cells.map((cell) => (
@@ -412,18 +494,24 @@ export function DashboardPage() {
           )}
         </section>
 
-        {/* Needs attention right panel matching A08 */}
-        <aside className="lg:col-span-4 bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+        {/* Needs attention right panel */}
+        <aside className="lg:col-span-4 bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
           <h2 className="font-heading text-heading-md text-text">
             {strings.dashboard.needsAttentionTitle}
           </h2>
 
           {matrixData.overdueItems.length === 0 && pendingLinkRequests.length === 0 ? (
-            <p className="text-body-md text-text-muted">{strings.dashboard.allCaughtUp}</p>
+            <div className="rounded-control bg-success-soft/50 border border-success/20 p-space-md flex items-start gap-space-sm">
+              <CheckCircle2
+                className="w-space-md h-space-md text-success shrink-0 mt-space-xs"
+                aria-hidden="true"
+              />
+              <p className="text-body-md text-text">{strings.dashboard.allCaughtUp}</p>
+            </div>
           ) : (
             <div className="flex flex-col gap-space-lg">
               {matrixData.overdueItems.length > 0 ? (
-                <div className="flex flex-col gap-space-sm">
+                <div className="rounded-control bg-error-soft/40 border border-error/20 p-space-md flex flex-col gap-space-sm">
                   <div>
                     <StatusChip label={strings.dashboard.overdueLabel} tone="error" />
                   </div>
@@ -448,7 +536,7 @@ export function DashboardPage() {
               ) : null}
 
               {pendingLinkRequests.length > 0 ? (
-                <div className="flex flex-col gap-space-xs pt-space-md border-t border-border">
+                <div className="rounded-control bg-warning-soft/40 border border-warning/20 p-space-md flex flex-col gap-space-xs">
                   <p className="text-body-medium text-text tabular-nums">
                     {pendingLinkRequests.length} {strings.dashboard.pendingRequestsSuffix}
                   </p>
@@ -470,8 +558,8 @@ export function DashboardPage() {
         </aside>
       </div>
 
-      {/* Recent activity fed live from auditLog matching A08 */}
-      <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+      {/* Recent activity (human-readable labels instead of raw keys/paths) */}
+      <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
         <div className="flex items-center justify-between gap-space-md">
           <h2 className="font-heading text-heading-md text-text">
             {strings.dashboard.recentActivityTitle}
@@ -479,9 +567,10 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={() => navigate('/audit-log')}
-            className="text-label-md text-primary hover:underline"
+            className="text-label-md text-primary hover:underline inline-flex items-center gap-space-xs"
           >
-            {strings.nav.auditLog}
+            <span>{strings.nav.auditLog}</span>
+            <ArrowRight className="w-space-md h-space-md" aria-hidden="true" />
           </button>
         </div>
 
@@ -489,28 +578,33 @@ export function DashboardPage() {
           <p className="text-body-md text-text-muted">{strings.dashboard.noRecentActivity}</p>
         ) : (
           <ul className="divide-y divide-border">
-            {ops.auditLog.slice(0, 6).map((entry) => (
-              <li
-                key={entry.id}
-                className="py-space-sm flex flex-wrap items-center justify-between gap-space-sm"
-              >
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-body-medium text-text">
-                    {entry.action}
-                    {entry.reason ? ` — ${entry.reason}` : ''}
+            {ops.auditLog.slice(0, 6).map((entry) => {
+              const formatted = formatAuditAction(entry.action);
+              return (
+                <li
+                  key={entry.id}
+                  className="py-space-sm flex flex-wrap items-center justify-between gap-space-sm"
+                >
+                  <div className="flex flex-wrap items-center gap-space-sm min-w-0">
+                    <StatusChip label={formatted.areaLabel} tone={formatted.areaTone} />
+                    <div className="flex flex-col">
+                      <span className="text-body-medium text-text">{formatted.label}</span>
+                      {entry.reason ? (
+                        <span className="text-label-md text-text-muted">{entry.reason}</span>
+                      ) : null}
+                    </div>
+                  </div>
+                  <span className="text-label-md text-text-muted tabular-nums">
+                    {entry.createdAt.toLocaleString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
                   </span>
-                  <span className="text-label-md text-text-muted">{entry.entityPath}</span>
-                </div>
-                <span className="text-label-md text-text-muted tabular-nums">
-                  {entry.createdAt.toLocaleString('en-GB', {
-                    day: '2-digit',
-                    month: 'short',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })}
-                </span>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

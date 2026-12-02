@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CsvImportWizard, type AnyValidatedRow } from '../components/CsvImportWizard';
+import { PageHeader } from '../components/PageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
 import { useSchools } from '../context/SchoolContext';
@@ -335,39 +336,39 @@ export function CsvHubPage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-wrap items-end justify-between gap-space-md">
-        <div className="flex flex-col gap-space-xs">
-          <h1 className="font-heading text-heading-xl text-text">{strings.csv.pageTitle}</h1>
-          <p className="text-body-md text-text-muted">{strings.csv.pageSubtitle}</p>
-        </div>
-
-        <div className="inline-flex rounded-control border border-border bg-surface p-space-xs gap-space-xs">
-          <button
-            type="button"
-            onClick={() => handleSelectTab('import')}
-            className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
-              activeTab === 'import'
-                ? 'bg-primary text-on-primary'
-                : 'text-text-muted hover:text-text'
-            }`}
-          >
-            <Upload className="w-space-md h-space-md" aria-hidden="true" />
-            <span>{strings.csv.importTab}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectTab('export')}
-            className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
-              activeTab === 'export'
-                ? 'bg-primary text-on-primary'
-                : 'text-text-muted hover:text-text'
-            }`}
-          >
-            <Download className="w-space-md h-space-md" aria-hidden="true" />
-            <span>{strings.csv.exportTab}</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        icon={FileSpreadsheet}
+        title={strings.csv.pageTitle}
+        subtitle={strings.csv.pageSubtitle}
+        actions={
+          <div className="inline-flex rounded-control border border-border bg-surface p-space-xs gap-space-xs">
+            <button
+              type="button"
+              onClick={() => handleSelectTab('import')}
+              className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
+                activeTab === 'import'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-text-muted hover:text-text'
+              }`}
+            >
+              <Upload className="w-space-md h-space-md" aria-hidden="true" />
+              <span>{strings.csv.importTab}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTab('export')}
+              className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
+                activeTab === 'export'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-text-muted hover:text-text'
+              }`}
+            >
+              <Download className="w-space-md h-space-md" aria-hidden="true" />
+              <span>{strings.csv.exportTab}</span>
+            </button>
+          </div>
+        }
+      />
 
       {activeTab === 'import' ? (
         <div className="flex flex-col gap-space-lg">

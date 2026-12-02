@@ -86,6 +86,12 @@ export const strings = {
     switchSchool: 'Switch school',
     schoolsHeading: 'Your schools',
     platformAdminBadge: 'Platform admin',
+    sections: {
+      overview: 'Overview',
+      dailyWork: 'Daily school',
+      setupAndRecords: 'Setup & records',
+      platform: 'Platform',
+    },
   },
   roles: {
     schoolAdmin: 'School admin',
@@ -811,5 +817,134 @@ export const strings = {
     notAuthorizedDescription: 'Only platform administrators can view and manage all schools.',
     emptyTitle: 'No schools match this filter',
     emptyDescription: 'Newly registered schools will appear here for approval.',
+  },
+  signInHero: {
+    badge: 'School administration',
+    heading: 'Run your school in three clear steps',
+    subtitle: 'Built for Anglophone Cameroon schools. Works cleanly online and offline.',
+    steps: [
+      {
+        title: 'Set up classes & people',
+        description: 'Import students, teachers, and subject coefficients in minutes.',
+      },
+      {
+        title: 'Track attendance & marks live',
+        description: 'Teachers record daily rolls and scores /20 on mobile.',
+      },
+      {
+        title: 'Publish verified report cards',
+        description: 'Review averages, export A4 PDFs, and share securely with families.',
+      },
+    ],
+  },
+  flows: {
+    dashboardAria: 'School workflow overview',
+    dashboard: [
+      {
+        title: 'Set up school',
+        description: 'Academic year, classes, subjects & people',
+      },
+      {
+        title: 'Track marks & attendance',
+        description: 'Monitor submissions from teachers',
+      },
+      {
+        title: 'Publish report cards',
+        description: 'Generate, preview A4 PDF & share',
+      },
+    ],
+    marksAria: 'Marks review steps',
+    marks: [
+      {
+        title: 'Filter assessments',
+        description: 'Narrow by sequence, class, or status',
+      },
+      {
+        title: 'Inspect or unlock',
+        description: 'Unlock submitted marks with an audited reason',
+      },
+      {
+        title: 'Enter marks if needed',
+        description: 'Record scores on behalf of a teacher',
+      },
+    ],
+    reportCardsAria: 'Report card steps',
+    reportCards: [
+      {
+        title: 'Choose class & period',
+        description: 'Select the class and sequence, term, or year',
+      },
+      {
+        title: 'Generate & review',
+        description: 'Check averages, add comments, preview A4 PDF',
+      },
+      {
+        title: 'Publish to parents',
+        description: 'Freeze snapshots and share instantly on mobile',
+      },
+    ],
+    usersAria: 'Family onboarding steps',
+    users: [
+      {
+        title: 'Generate a link code',
+        description: 'Create an 8-character code for any student',
+      },
+      {
+        title: 'Share privately',
+        description: 'Give the code or export codes for parents',
+      },
+      {
+        title: 'Approve requests',
+        description: 'Confirm parents who searched for their child',
+      },
+    ],
+    attendanceAria: 'Attendance review steps',
+    attendance: [
+      {
+        title: 'Filter by class or date',
+        description: 'Find daily roll calls or subject lessons',
+      },
+      {
+        title: 'Open the register',
+        description: 'Check present, absent, late, and excused counts',
+      },
+      {
+        title: 'Correct with a reason',
+        description: 'Edit any status with an automatic audit note',
+      },
+    ],
+    dashboardQuickWorkflow: 'Quick workflow',
+    openReportCards: 'Report cards',
+  },
+  auditLabels: {
+    reportCardsGenerate: 'Generated draft report cards',
+    reportCardsPublish: 'Published report cards',
+    reportCardComments: 'Saved report card comments',
+    assessmentUnlock: 'Unlocked submitted assessment',
+    marksAdminEntry: 'Entered marks on behalf of teacher',
+    marksCsvImport: 'Imported marks from CSV',
+    attendanceAdminEdit: 'Edited attendance register',
+    attendanceSubmit: 'Submitted attendance register',
+    linkCodeGenerate: 'Generated parent link code',
+    linkCodeRevoke: 'Revoked parent link code',
+    guardianLinkRevoke: 'Revoked parent access',
+    linkRequestApprove: 'Approved parent link request',
+    linkRequestReject: 'Rejected parent link request',
+    studentStatusChange: 'Updated student status',
+    studentLinkAccount: 'Linked student account',
+    teacherLinkAccount: 'Linked teacher account',
+    studentsCsvImport: 'Imported students from CSV',
+    teachersCsvImport: 'Imported teachers from CSV',
+    promotionsCsvImport: 'Applied student promotions',
+    assignmentsCsvImport: 'Imported subject assignments',
+    schoolSettingsUpdate: 'Updated school settings',
+    schoolStatusChange: 'Updated school status',
+    schoolSetupUpdate: 'Updated school setup',
+    schoolRegister: 'Registered new school',
+    reportCardsUpdated: 'Updated report cards',
+    marksUpdated: 'Updated assessment marks',
+    attendanceUpdated: 'Updated attendance record',
+    usersUpdated: 'Updated people or family links',
+    schoolUpdated: 'Updated school configuration',
   },
 } as const;

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Download, Edit3, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ClipboardCheck, Download, Edit3, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { FlowSteps } from '../components/FlowSteps';
+import { PageHeader } from '../components/PageHeader';
 import { StatusChip, type ChipTone } from '../components/StatusChip';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useAuth } from '../context/AuthContext';
@@ -243,13 +245,49 @@ export function AttendancePage() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-space-xs">
-        <h1 className="font-heading text-heading-xl text-text">{strings.attendance.title}</h1>
-        <p className="text-body-md text-text-muted">{strings.attendance.subtitle}</p>
-      </div>
+      <PageHeader
+        icon={ClipboardCheck}
+        title={strings.attendance.title}
+        subtitle={strings.attendance.subtitle}
+        actions={
+          <button
+            type="button"
+            disabled={filteredSessions.length === 0}
+            onClick={() => void handleExportCsv()}
+            className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
+          >
+            <Download className="w-space-md h-space-md" aria-hidden="true" />
+            <span>{strings.attendance.exportCsvButton}</span>
+          </button>
+        }
+      />
 
-      {/* Filters & Export */}
-      <div className="flex flex-wrap items-end justify-between gap-space-md">
+      <FlowSteps
+        ariaLabel={strings.flows.attendanceAria}
+        steps={[
+          {
+            number: 1,
+            title: strings.flows.attendance[0].title,
+            description: strings.flows.attendance[0].description,
+            status: 'current',
+          },
+          {
+            number: 2,
+            title: strings.flows.attendance[1].title,
+            description: strings.flows.attendance[1].description,
+            status: activeSession ? 'done' : 'upcoming',
+          },
+          {
+            number: 3,
+            title: strings.flows.attendance[2].title,
+            description: strings.flows.attendance[2].description,
+            status: editing ? 'current' : 'upcoming',
+          },
+        ]}
+      />
+
+      {/* Filters */}
+      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm flex flex-wrap items-end justify-between gap-space-md">
         <div className="flex flex-wrap items-end gap-space-sm">
           <div className="flex flex-col gap-space-xs">
             <label htmlFor="att-class-filter" className="text-label-md text-text-muted">
@@ -259,7 +297,7 @@ export function AttendancePage() {
               id="att-class-filter"
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="">{strings.users.allClasses}</option>
               {workspace.classes.map((c) => (
@@ -280,7 +318,7 @@ export function AttendancePage() {
                 type="date"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text tabular-nums"
+                className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text tabular-nums"
               />
               {dateFilter ? (
                 <button
@@ -294,16 +332,6 @@ export function AttendancePage() {
             </div>
           </div>
         </div>
-
-        <button
-          type="button"
-          disabled={filteredSessions.length === 0}
-          onClick={() => void handleExportCsv()}
-          className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
-        >
-          <Download className="w-space-md h-space-md" aria-hidden="true" />
-          <span>{strings.attendance.exportCsvButton}</span>
-        </button>
       </div>
 
       {filteredSessions.length === 0 ? (

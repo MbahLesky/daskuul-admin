@@ -155,6 +155,6 @@ describe('DashboardPage live KPIs, matrix, and attention panel', () => {
     expect(screen.getByText('Submitted')).toBeInTheDocument();
     expect(screen.getAllByText('Overdue').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('1 parent link requests')).toBeInTheDocument();
-    expect(screen.getByText('reportCards.publish')).toBeInTheDocument();
+    expect(screen.getByText('Published report cards')).toBeInTheDocument();
   });
 });
