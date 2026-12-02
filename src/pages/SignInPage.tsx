@@ -6,9 +6,11 @@ import {
   Loader2,
   School,
   ShieldCheck,
+  Sparkles,
   WifiOff,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
+import { GoogleMark } from '../components/GoogleMark';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { useAuth } from '../context/AuthContext';
 import { mapAuthError } from '../firebase/auth';
@@ -16,19 +18,31 @@ import { useEmulators } from '../firebase/config';
 import { getWebDemoAccounts, type DemoAccount } from '../firebase/demoAccounts';
 import { strings } from '../strings/en';
 
+type AuthMode = 'signIn' | 'signUp' | 'reset';
+
 export function SignInPage() {
-  const { signInWithEmail, signInWithGoogle, sendPasswordReset } = useAuth();
+  const {
+    signInWithEmail,
+    signUpWithEmail,
+    signInWithGoogle,
+    sendPasswordReset,
+    redirectError,
+    clearRedirectError,
+  } = useAuth();
   const demoAccounts = getWebDemoAccounts();
+  const [mode, setMode] = useState<AuthMode>('signIn');
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [resetMode, setResetMode] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [submittingAction, setSubmittingAction] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
+
+  const submitting = submittingAction !== null;
 
   useEffect(() => {
     const handleOnline = () => setIsOffline(false);
@@ -41,24 +55,50 @@ export function SignInPage() {
     };
   }, []);
 
+  const displayedError = errorMessage ?? redirectError;
+
+  const switchMode = (nextMode: AuthMode) => {
+    setMode(nextMode);
+    setErrorMessage(null);
+    setInfoMessage(null);
+    clearRedirectError();
+  };
+
   const handleEmailSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
     setInfoMessage(null);
+    clearRedirectError();
 
-    if (resetMode) {
+    if (mode === 'reset') {
       if (!email.trim()) {
         setErrorMessage(strings.auth.missingEmailForReset);
         return;
       }
-      setSubmitting(true);
+      setSubmittingAction('email');
       try {
         await sendPasswordReset(email);
         setInfoMessage(strings.auth.resetSent);
       } catch (err) {
         setErrorMessage(mapAuthError(err));
       } finally {
-        setSubmitting(false);
+        setSubmittingAction(null);
+      }
+      return;
+    }
+
+    if (mode === 'signUp') {
+      if (!fullName.trim() || !email.trim() || password.length < 6) {
+        setErrorMessage(strings.auth.missingSignUpFields);
+        return;
+      }
+      setSubmittingAction('email');
+      try {
+        await signUpWithEmail(email, password, fullName);
+      } catch (err) {
+        setErrorMessage(mapAuthError(err));
+      } finally {
+        setSubmittingAction(null);
       }
       return;
     }
@@ -68,41 +108,68 @@ export function SignInPage() {
       return;
     }
 
-    setSubmitting(true);
+    setSubmittingAction('email');
     try {
       await signInWithEmail(email, password);
     } catch (err) {
       setErrorMessage(mapAuthError(err));
     } finally {
-      setSubmitting(false);
+      setSubmittingAction(null);
     }
   };
 
   const handleGoogleSignIn = async () => {
     setErrorMessage(null);
     setInfoMessage(null);
-    setSubmitting(true);
+    clearRedirectError();
+    setSubmittingAction('google');
     try {
       await signInWithGoogle();
     } catch (err) {
       setErrorMessage(mapAuthError(err));
     } finally {
-      setSubmitting(false);
+      setSubmittingAction(null);
     }
   };
 
   const handleDemoSignIn = async (account: DemoAccount) => {
     setErrorMessage(null);
     setInfoMessage(null);
-    setSubmitting(true);
+    clearRedirectError();
+    setSubmittingAction(`demo-${account.id}`);
     try {
       await signInWithEmail(account.email, account.password);
     } catch (err) {
       setErrorMessage(mapAuthError(err));
     } finally {
-      setSubmitting(false);
+      setSubmittingAction(null);
     }
   };
+
+  const cardTitle =
+    mode === 'reset'
+      ? strings.auth.resetTitle
+      : mode === 'signUp'
+        ? strings.auth.signUpTitle
+        : strings.auth.title;
+
+  const cardSubtitle =
+    mode === 'reset'
+      ? strings.auth.resetSubtitle
+      : mode === 'signUp'
+        ? strings.auth.signUpSubtitle
+        : strings.auth.subtitle;
+
+  const submitLabel =
+    mode === 'reset'
+      ? strings.auth.resetButton
+      : mode === 'signUp'
+        ? submittingAction === 'email'
+          ? strings.auth.creatingAccount
+          : strings.auth.signUpButton
+        : submittingAction === 'email'
+          ? strings.auth.signingIn
+          : strings.auth.signInButton;
 
   return (
     <div className="min-h-screen bg-background text-text flex flex-col justify-between p-space-lg">
@@ -119,8 +186,8 @@ export function SignInPage() {
       </header>
 
       <main className="flex-1 flex items-center justify-center py-space-xl">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
-          {/* Left Hero Column (simple 3-step explanation) */}
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+          {/* Left Hero Column + Prominent Quick Demo Sign-In */}
           <section className="lg:col-span-6 flex flex-col gap-space-lg">
             <div className="flex flex-col gap-space-sm">
               <div>
@@ -133,6 +200,64 @@ export function SignInPage() {
               </h2>
               <p className="text-body-lg text-text-muted">{strings.signInHero.subtitle}</p>
             </div>
+
+            {demoAccounts.length > 0 ? (
+              <div className="bg-surface border border-primary/25 rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-start gap-space-sm">
+                  <div
+                    className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <Sparkles className="w-space-md h-space-md" />
+                  </div>
+                  <div className="flex flex-col gap-space-xs">
+                    <h2 className="font-heading text-heading-sm text-text">
+                      {strings.auth.demoModeTitle}
+                    </h2>
+                    <p className="text-label-md text-text-muted">{strings.auth.demoModeSubtitle}</p>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-space-sm">
+                  {demoAccounts.map((acc) => {
+                    const Icon = acc.id === 'platformAdmin' ? ShieldCheck : School;
+                    const isThisBusy = submittingAction === `demo-${acc.id}`;
+                    return (
+                      <button
+                        key={acc.id}
+                        type="button"
+                        disabled={submitting}
+                        onClick={() => void handleDemoSignIn(acc)}
+                        className="w-full min-h-touch p-space-md rounded-control bg-background border border-border text-left hover:bg-primary-soft/50 hover:border-primary/40 disabled:opacity-60 transition-colors duration-state-change flex items-center gap-space-md"
+                      >
+                        <div
+                          className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+                          aria-hidden="true"
+                        >
+                          {isThisBusy ? (
+                            <Loader2 className="w-space-md h-space-md animate-spin" />
+                          ) : (
+                            <Icon className="w-space-md h-space-md" />
+                          )}
+                        </div>
+                        <div className="flex flex-col flex-1 min-w-0">
+                          <span className="text-label-lg text-text">
+                            {strings.auth[acc.labelKey]}
+                          </span>
+                          <span className="text-label-md text-text-muted truncate">
+                            {strings.auth[acc.subtitleKey]}
+                          </span>
+                          <span className="text-label-md text-primary truncate">{acc.email}</span>
+                        </div>
+                        <ArrowRight
+                          className="w-space-md h-space-md text-primary shrink-0"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
 
             <ol className="flex flex-col gap-space-sm">
               {strings.signInHero.steps.map((step, index) => (
@@ -155,18 +280,16 @@ export function SignInPage() {
             </ol>
           </section>
 
-          {/* Right Sign-In Card */}
+          {/* Right Auth Card (Sign In / Create Account / Reset) */}
           <section
             aria-labelledby="sign-in-heading"
             className="lg:col-span-6 w-full max-w-md lg:max-w-none mx-auto bg-surface border border-border rounded-card p-space-xl shadow-sm flex flex-col gap-space-lg"
           >
             <div className="flex flex-col gap-space-xs">
               <h1 id="sign-in-heading" className="font-heading text-heading-lg text-text">
-                {resetMode ? strings.auth.resetTitle : strings.auth.title}
+                {cardTitle}
               </h1>
-              <p className="text-body-md text-text-muted">
-                {resetMode ? strings.auth.resetSubtitle : strings.auth.subtitle}
-              </p>
+              <p className="text-body-md text-text-muted">{cardSubtitle}</p>
             </div>
 
             {isOffline ? (
@@ -179,12 +302,12 @@ export function SignInPage() {
               </div>
             ) : null}
 
-            {errorMessage ? (
+            {displayedError ? (
               <div
                 role="alert"
                 className="rounded-control bg-error-soft text-on-error-soft px-space-md py-space-sm text-label-md"
               >
-                {errorMessage}
+                {displayedError}
               </div>
             ) : null}
 
@@ -197,14 +320,22 @@ export function SignInPage() {
               </div>
             ) : null}
 
-            {!resetMode ? (
+            {mode !== 'reset' ? (
               <>
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => void handleGoogleSignIn()}
-                  className="w-full min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary text-label-lg hover:bg-primary-soft hover:border-primary/40 disabled:opacity-60 transition-colors duration-state-change flex items-center justify-center gap-space-sm"
+                  className="w-full min-h-touch px-space-lg py-space-sm rounded-control bg-background border border-border text-text text-label-lg hover:bg-primary-soft/50 hover:border-primary/40 disabled:opacity-60 transition-colors duration-state-change flex items-center justify-center gap-space-sm shadow-sm"
                 >
+                  {submittingAction === 'google' ? (
+                    <Loader2
+                      className="w-space-md h-space-md text-primary animate-spin"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <GoogleMark className="w-space-md h-space-md text-primary" />
+                  )}
                   <span>{strings.auth.continueWithGoogle}</span>
                 </button>
 
@@ -220,6 +351,24 @@ export function SignInPage() {
               onSubmit={(event) => void handleEmailSubmit(event)}
               className="flex flex-col gap-space-md"
             >
+              {mode === 'signUp' ? (
+                <div className="flex flex-col gap-space-xs">
+                  <label htmlFor="admin-full-name" className="text-label-md text-text">
+                    {strings.auth.fullNameLabel}
+                  </label>
+                  <input
+                    id="admin-full-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                    placeholder={strings.auth.fullNamePlaceholder}
+                    className="w-full min-h-touch px-space-md py-space-sm rounded-control bg-background border border-border text-body-md text-text placeholder:text-text-muted focus:outline-none focus:border-primary"
+                  />
+                </div>
+              ) : null}
+
               <div className="flex flex-col gap-space-xs">
                 <label htmlFor="admin-email" className="text-label-md text-text">
                   {strings.auth.emailLabel}
@@ -236,7 +385,7 @@ export function SignInPage() {
                 />
               </div>
 
-              {!resetMode ? (
+              {mode !== 'reset' ? (
                 <div className="flex flex-col gap-space-xs">
                   <label htmlFor="admin-password" className="text-label-md text-text">
                     {strings.auth.passwordLabel}
@@ -246,10 +395,14 @@ export function SignInPage() {
                       id="admin-password"
                       name="password"
                       type={showPassword ? 'text' : 'password'}
-                      autoComplete="current-password"
+                      autoComplete={mode === 'signUp' ? 'new-password' : 'current-password'}
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
-                      placeholder={strings.auth.passwordPlaceholder}
+                      placeholder={
+                        mode === 'signUp'
+                          ? strings.auth.passwordCreatePlaceholder
+                          : strings.auth.passwordPlaceholder
+                      }
                       className="w-full min-h-touch pl-space-md pr-space-xxl py-space-sm rounded-control bg-background border border-border text-body-md text-text placeholder:text-text-muted focus:outline-none focus:border-primary"
                     />
                     <button
@@ -275,76 +428,41 @@ export function SignInPage() {
                 disabled={submitting}
                 className="w-full min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary text-label-lg hover:bg-primary-hover active:bg-primary-pressed disabled:bg-primary-disabled transition-colors duration-state-change flex items-center justify-center gap-space-sm"
               >
-                {submitting ? (
+                {submittingAction === 'email' ? (
                   <Loader2 className="w-space-md h-space-md animate-spin" aria-hidden="true" />
                 ) : null}
-                <span>
-                  {submitting
-                    ? strings.auth.signingIn
-                    : resetMode
-                      ? strings.auth.resetButton
-                      : strings.auth.signInButton}
-                </span>
+                <span>{submitLabel}</span>
               </button>
 
-              <div className="flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResetMode((prev) => !prev);
-                    setErrorMessage(null);
-                    setInfoMessage(null);
-                  }}
-                  className="min-h-touch px-space-sm text-label-lg text-primary hover:underline"
-                >
-                  {resetMode ? strings.auth.backToSignIn : strings.auth.forgotPassword}
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+                {mode === 'signIn' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => switchMode('reset')}
+                      className="min-h-touch px-space-xs text-label-md text-primary hover:underline"
+                    >
+                      {strings.auth.forgotPassword}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => switchMode('signUp')}
+                      className="min-h-touch px-space-xs text-label-md text-primary hover:underline"
+                    >
+                      {strings.auth.createAccountToggle}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => switchMode('signIn')}
+                    className="min-h-touch px-space-xs text-label-md text-primary hover:underline mx-auto"
+                  >
+                    {strings.auth.backToSignIn}
+                  </button>
+                )}
               </div>
             </form>
-
-            {!resetMode && demoAccounts.length > 0 ? (
-              <div className="pt-space-md border-t border-border flex flex-col gap-space-sm">
-                <div className="flex flex-col gap-space-xs">
-                  <h2 className="font-heading text-heading-sm text-text">
-                    {strings.auth.demoModeTitle}
-                  </h2>
-                  <p className="text-body-md text-text-muted">{strings.auth.demoModeSubtitle}</p>
-                </div>
-                <div className="flex flex-col gap-space-sm">
-                  {demoAccounts.map((acc) => {
-                    const Icon = acc.id === 'platformAdmin' ? ShieldCheck : School;
-                    return (
-                      <button
-                        key={acc.id}
-                        type="button"
-                        disabled={submitting}
-                        onClick={() => void handleDemoSignIn(acc)}
-                        className="w-full min-h-touch p-space-md rounded-control bg-background border border-border text-left hover:bg-primary-soft/50 hover:border-primary/40 disabled:opacity-60 transition-colors duration-state-change flex items-center gap-space-md"
-                      >
-                        <div
-                          className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
-                          aria-hidden="true"
-                        >
-                          <Icon className="w-space-md h-space-md" />
-                        </div>
-                        <div className="flex flex-col flex-1 min-w-0">
-                          <span className="text-label-lg text-text">
-                            {strings.auth[acc.labelKey]}
-                          </span>
-                          <span className="text-label-md text-text-muted truncate">
-                            {strings.auth[acc.subtitleKey]}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="w-space-md h-space-md text-primary shrink-0"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : null}
           </section>
         </div>
       </main>

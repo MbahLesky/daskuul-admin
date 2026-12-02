@@ -41,4 +41,15 @@ describe('getWebDemoAccounts', () => {
     expect(accounts[1]?.id).toBe('platformAdmin');
     expect(accounts[1]?.email).toBe('platform@daskuul.demo');
   });
+
+  it('supports individual VITE_DEMO_PW_* env variables for easy Vercel config', () => {
+    const accounts = getWebDemoAccounts({
+      VITE_DEMO_TRY_AS_ENABLED: 'true',
+      VITE_DEMO_PW_SCHOOL_ADMIN: 'fixture-school-admin',
+      VITE_DEMO_PW_PLATFORM_ADMIN: 'fixture-platform-admin',
+    });
+    expect(accounts).toHaveLength(2);
+    expect(accounts[0]?.email).toBe('admin@daskuul.demo');
+    expect(accounts[1]?.email).toBe('platform@daskuul.demo');
+  });
 });

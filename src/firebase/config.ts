@@ -26,8 +26,13 @@ const firebaseConfig: FirebaseOptions = {
     '1:000000000000:web:daskuuldemo',
 };
 
+const explicitEmulatorFlag = import.meta.env.VITE_USE_EMULATORS as string | undefined;
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 export const useEmulators =
-  ((import.meta.env.VITE_USE_EMULATORS as string | undefined) ?? 'true') !== 'false';
+  explicitEmulatorFlag !== undefined ? explicitEmulatorFlag !== 'false' : isLocalHost;
 
 export const firebaseProjectId = projectId;
 
