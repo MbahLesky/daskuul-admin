@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { GoogleMark } from '../components/GoogleMark';
+import { MobileAppDownloadCard } from '../components/MobileAppDownloadCard';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { useAuth } from '../context/AuthContext';
 import { mapAuthError } from '../firebase/auth';
@@ -278,6 +279,8 @@ export function SignInPage() {
                 </li>
               ))}
             </ol>
+
+            <MobileAppDownloadCard compact />
           </section>
 
           {/* Right Auth Card (Sign In / Create Account / Reset) */}

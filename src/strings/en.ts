@@ -963,4 +963,18 @@ export const strings = {
     usersUpdated: 'Updated people or family links',
     schoolUpdated: 'Updated school configuration',
   },
+  mobileApp: {
+    title: 'Daskuul Android app',
+    subtitle: 'For teachers, parents, and students on Android phones.',
+    versionBadge: 'Android APK · v1.0.0',
+    downloadButton: 'Download Android APK',
+    sidebarButton: 'Get Android app',
+    copyLinkButton: 'Copy link',
+    linkCopied: 'Link copied',
+    installSteps: [
+      'Download the APK file on your Android phone.',
+      'Open the downloaded file to install Daskuul.',
+      'Allow installs from your browser if Android asks.',
+    ],
+  },
 } as const;

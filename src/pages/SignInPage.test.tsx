@@ -39,6 +39,8 @@ describe('SignInPage', () => {
     expect(
       screen.getByRole('button', { name: strings.auth.continueWithGoogle })
     ).toBeInTheDocument();
+    const apkLink = screen.getByRole('link', { name: strings.mobileApp.downloadButton });
+    expect(apkLink).toHaveAttribute('download', 'daskuul-app.apk');
 
     await user.click(screen.getByRole('button', { name: strings.auth.signInButton }));
     expect(screen.getByRole('alert')).toHaveTextContent(strings.auth.missingCredentials);

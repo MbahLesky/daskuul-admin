@@ -10,11 +10,13 @@ import {
   LogOut,
   Radio,
   Settings,
+  Smartphone,
   Users,
   WifiOff,
   type LucideIcon,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { ANDROID_APK_FILENAME, getAndroidApkDownloadUrl } from '../config/appDownload';
 import { useAuth } from '../context/AuthContext';
 import { useSchools } from '../context/SchoolContext';
 import { useEmulators } from '../firebase/config';
@@ -130,6 +132,14 @@ export function AppShell() {
         </div>
 
         <div className="pt-space-md border-t border-border flex flex-col gap-space-sm">
+          <a
+            href={getAndroidApkDownloadUrl()}
+            download={ANDROID_APK_FILENAME}
+            className="w-full min-h-touch px-space-sm py-space-sm rounded-control border border-primary/25 bg-primary-soft/50 text-primary hover:bg-primary-soft flex items-center justify-center gap-space-sm text-label-md transition-colors duration-state-change"
+          >
+            <Smartphone className="w-space-md h-space-md shrink-0" aria-hidden="true" />
+            <span>{strings.mobileApp.sidebarButton}</span>
+          </a>
           <div className="px-space-xs flex items-center gap-space-sm">
             <div
               className="w-space-xl h-space-xl rounded-pill bg-primary-soft text-primary text-label-md flex items-center justify-center shrink-0"

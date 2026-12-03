@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Palette, Settings, UserCircle } from 'lucide-react';
+import { MobileAppDownloadCard } from '../components/MobileAppDownloadCard';
 import { PageHeader } from '../components/PageHeader';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { useAuth } from '../context/AuthContext';
@@ -258,6 +259,8 @@ export function SettingsPage() {
           </div>
         </section>
       </div>
+
+      <MobileAppDownloadCard />
     </div>
   );
 }
