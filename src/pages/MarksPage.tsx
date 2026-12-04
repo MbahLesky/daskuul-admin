@@ -426,7 +426,7 @@ export function MarksPage() {
             type="button"
             disabled={!canWrite || assignedClassSubjects.length === 0}
             onClick={openNewOnBehalfModal}
-            className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg transition-colors duration-state-change"
+            className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg transition-colors duration-state-change"
           >
             {strings.marks.enterOnBehalfButton}
           </button>
@@ -458,8 +458,8 @@ export function MarksPage() {
       />
 
       {/* Filters toolbar */}
-      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm flex flex-wrap items-end justify-between gap-space-md">
-        <div className="flex flex-wrap items-end gap-space-sm">
+      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm">
           <div className="flex flex-col gap-space-xs">
             <label htmlFor="marks-period" className="text-label-md text-text-muted">
               {strings.marks.periodFilterLabel}
@@ -468,7 +468,7 @@ export function MarksPage() {
               id="marks-period"
               value={sequenceFilter}
               onChange={(e) => setSequenceFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+              className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="">{strings.common.all}</option>
               {(activeYear?.sequences ?? []).map((s) => (
@@ -487,7 +487,7 @@ export function MarksPage() {
               id="marks-class"
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+              className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="">{strings.users.allClasses}</option>
               {workspace.classes.map((c) => (
@@ -506,7 +506,7 @@ export function MarksPage() {
               id="marks-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as MarksFilterStatus)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+              className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
             >
               <option value="all">{strings.marks.allStatuses}</option>
               <option value="submitted">{strings.dashboard.statuses.submitted}</option>
@@ -537,25 +537,25 @@ export function MarksPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-muted-surface/60 border-b border-border">
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.className}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.subject}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.teacher}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.assessment}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.status}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.entered}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.marks.columns.actions}
                 </th>
               </tr>
@@ -563,30 +563,30 @@ export function MarksPage() {
             <tbody className="divide-y divide-border">
               {enrichedAssessments.map((row) => (
                 <tr key={row.assessment.id}>
-                  <td className="px-space-md py-space-md text-body-medium text-text">
+                  <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                     {row.cls?.name ?? strings.common.dash}
                   </td>
-                  <td className="px-space-md py-space-md text-body-md text-text">
+                  <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                     {row.subj?.name ?? strings.common.dash}
                   </td>
-                  <td className="px-space-md py-space-md text-body-md text-text">
+                  <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                     {row.teacher
                       ? `${row.teacher.firstName} ${row.teacher.lastName}`
                       : strings.common.dash}
                   </td>
-                  <td className="px-space-md py-space-md text-body-md text-text">
+                  <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                     {row.assessment.title} /20
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <StatusChip
                       label={strings.dashboard.statuses[row.displayStatus]}
                       tone={statusTone(row.displayStatus)}
                     />
                   </td>
-                  <td className="px-space-md py-space-md text-body-md text-text tabular-nums">
+                  <td className="px-space-md py-space-md text-body-md text-text tabular-nums whitespace-nowrap">
                     {row.enteredCount} / {row.classStudentCount}
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <div className="inline-flex items-center gap-space-md">
                       <button
                         type="button"
@@ -627,7 +627,7 @@ export function MarksPage() {
       )}
 
       {/* Audit note footer matching A11 */}
-      <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-xs">
+      <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-xs">
         <h2 className="font-heading text-heading-sm text-text">{strings.marks.auditBannerTitle}</h2>
         <p className="text-body-md text-text-muted">{strings.marks.auditBannerBody}</p>
       </section>
@@ -642,7 +642,7 @@ export function MarksPage() {
           onClick={() => setUnlockTarget(null)}
         >
           <div
-            className="w-full max-w-lg bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-heading text-heading-lg text-text">
@@ -681,7 +681,7 @@ export function MarksPage() {
               </div>
             ) : null}
 
-            <div className="flex items-center justify-end gap-space-sm pt-space-sm">
+            <div className="flex flex-wrap items-center justify-end gap-space-sm pt-space-sm">
               <button
                 type="button"
                 onClick={() => setUnlockTarget(null)}
@@ -714,7 +714,7 @@ export function MarksPage() {
           onClick={() => setModalMode('closed')}
         >
           <div
-            className="w-full max-w-2xl max-h-screen bg-surface border border-border rounded-card p-space-lg overflow-y-auto flex flex-col gap-space-md"
+            className="w-full max-w-2xl max-h-[90vh] bg-surface border border-border rounded-card p-space-md sm:p-space-lg overflow-y-auto flex flex-col gap-space-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-space-md">
@@ -743,7 +743,7 @@ export function MarksPage() {
 
             {modalMode === 'view' && activeAssessment?.status === 'submitted' ? (
               <div className="bg-warning-soft text-on-warning-soft rounded-control p-space-md flex flex-wrap items-center justify-between gap-space-sm">
-                <div className="flex items-center gap-space-sm">
+                <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto justify-end">
                   <AlertTriangle className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                   <p className="text-body-md">{strings.marks.adminModal.lockedNotice}</p>
                 </div>
@@ -938,7 +938,7 @@ export function MarksPage() {
                     key={student.id}
                     className="py-space-sm flex flex-wrap items-center justify-between gap-space-sm"
                   >
-                    <div className="flex items-center gap-space-sm">
+                    <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto justify-end">
                       <span className="text-body-medium text-text">
                         {student.firstName} {student.lastName}
                       </span>
@@ -1011,7 +1011,7 @@ export function MarksPage() {
                   </span>
                 </label>
 
-                <div className="flex items-center gap-space-sm">
+                <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto justify-end">
                   <button
                     type="button"
                     onClick={() => setModalMode('closed')}

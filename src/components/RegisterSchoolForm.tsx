@@ -88,7 +88,7 @@ export function RegisterSchoolForm({ onRegistered }: { onRegistered?: (schoolId:
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
-      className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-lg"
+      className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-lg"
     >
       <div className="flex items-start gap-space-sm">
         <div className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0">
@@ -195,7 +195,7 @@ export function RegisterSchoolForm({ onRegistered }: { onRegistered?: (schoolId:
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg transition-colors duration-state-change"
+          className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg transition-colors duration-state-change"
         >
           {submitting ? strings.shell.registering : strings.shell.registerSubmitButton}
         </button>

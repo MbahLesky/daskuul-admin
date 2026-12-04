@@ -379,29 +379,29 @@ export function ReportCardsPage() {
 
     return (
       <div className="flex flex-col gap-space-lg">
-        <div className="flex flex-wrap items-center justify-between gap-space-md">
-          <h1 className="font-heading text-heading-xl text-text">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md">
+          <h1 className="font-heading text-heading-lg sm:text-heading-xl text-text">
             {strings.reportCards.preview.heading}
           </h1>
-          <div className="flex flex-wrap items-center gap-space-sm">
+          <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto">
             <button
               type="button"
               onClick={() => {
                 setPreviewCardId(null);
                 setNotice(null);
               }}
-              className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-lg"
+              className="flex-1 sm:flex-none min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-lg"
             >
-              <ArrowLeft className="w-space-md h-space-md" aria-hidden="true" />
+              <ArrowLeft className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.reportCards.preview.backToList}</span>
             </button>
             <button
               type="button"
               disabled={buildingPdf}
               onClick={() => void handleDownloadPdf([previewCard], snap.studentName)}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center gap-space-xs text-label-lg"
+              className="flex-1 sm:flex-none min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center justify-center gap-space-xs text-label-lg"
             >
-              <Download className="w-space-md h-space-md" aria-hidden="true" />
+              <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>
                 {buildingPdf
                   ? strings.reportCards.downloadingPdf
@@ -433,7 +433,7 @@ export function ReportCardsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
           {/* Printable A4 Sheet Preview */}
-          <article className="lg:col-span-8 bg-surface border border-border rounded-card p-space-xl flex flex-col gap-space-lg">
+          <article className="lg:col-span-8 bg-surface border border-border rounded-card p-space-md sm:p-space-xl flex flex-col gap-space-md sm:gap-space-lg min-w-0">
             <div className="flex flex-col gap-space-xs">
               <h2 className="font-heading text-heading-md text-text uppercase">
                 {snap.schoolName}
@@ -550,7 +550,7 @@ export function ReportCardsPage() {
               ) : null}
             </div>
 
-            <div className="grid grid-cols-2 gap-space-xl pt-space-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-lg sm:gap-space-xl pt-space-lg">
               <div className="flex flex-col gap-space-xs">
                 <div className="border-b border-text h-space-lg" />
                 <span className="text-label-md text-text-muted">
@@ -575,7 +575,7 @@ export function ReportCardsPage() {
 
           {/* Right Side Panel: Metadata + Editable Comments (when Draft) */}
           <aside className="lg:col-span-4 flex flex-col gap-space-md">
-            <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+            <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
               <div className="flex items-center justify-between gap-space-sm">
                 <h3 className="font-heading text-heading-sm text-text">
                   {isDraft
@@ -612,7 +612,7 @@ export function ReportCardsPage() {
             </section>
 
             {isDraft && canWrite ? (
-              <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+              <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
                 <h3 className="font-heading text-heading-sm text-text">
                   {strings.reportCards.preview.commentsHeading}
                 </h3>
@@ -713,8 +713,8 @@ export function ReportCardsPage() {
         />
       ) : (
         <>
-          {/* Top selectors + Generate matching A12 */}
-          <div className="flex flex-wrap items-end gap-space-md">
+          {/* Top selectors + Generate */}
+          <div className="bg-surface border border-border rounded-card p-space-md shadow-sm grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm sm:gap-space-md">
             <div className="flex flex-col gap-space-xs">
               <label htmlFor="rc-class" className="text-label-md text-text-muted">
                 {strings.reportCards.classLabel}
@@ -723,7 +723,7 @@ export function ReportCardsPage() {
                 id="rc-class"
                 value={selectedClassId}
                 onChange={(e) => setSelectedClassId(e.target.value)}
-                className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+                className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
               >
                 {workspace.classes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -741,7 +741,7 @@ export function ReportCardsPage() {
                 id="rc-period"
                 value={selectedPeriodKey}
                 onChange={(e) => setSelectedPeriodKey(e.target.value)}
-                className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+                className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
               >
                 {periodOptions.map((opt) => (
                   <option key={opt.key} value={opt.key}>
@@ -755,7 +755,7 @@ export function ReportCardsPage() {
               type="button"
               disabled={!canWrite || generating}
               onClick={() => void handleGenerate()}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
+              className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center justify-center gap-space-xs text-label-lg"
             >
               <Sparkles className="w-space-md h-space-md" aria-hidden="true" />
               <span>
@@ -790,14 +790,14 @@ export function ReportCardsPage() {
                   {selectedCards.length} {strings.reportCards.selectedSuffix}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-space-sm">
+                <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto">
                   <button
                     type="button"
                     disabled={selectedCards.length === 0}
                     onClick={() => setPreviewCardId(selectedCards[0]!.id)}
-                    className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
+                    className="flex-1 sm:flex-none min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center justify-center gap-space-xs text-label-lg"
                   >
-                    <Eye className="w-space-md h-space-md" aria-hidden="true" />
+                    <Eye className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                     <span>{strings.reportCards.previewButton}</span>
                   </button>
 
@@ -810,9 +810,9 @@ export function ReportCardsPage() {
                         `${selectedClass?.name ?? 'class'}_${selectedPeriod?.label ?? 'period'}`
                       )
                     }
-                    className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
+                    className="flex-1 sm:flex-none min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center justify-center gap-space-xs text-label-lg"
                   >
-                    <Download className="w-space-md h-space-md" aria-hidden="true" />
+                    <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                     <span>
                       {buildingPdf
                         ? strings.reportCards.downloadingPdf
@@ -824,9 +824,9 @@ export function ReportCardsPage() {
                     type="button"
                     disabled={!canWrite || selectedDraftCards.length === 0}
                     onClick={() => setShowPublishModal(true)}
-                    className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center gap-space-xs text-label-lg"
+                    className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center justify-center gap-space-xs text-label-lg"
                   >
-                    <FileText className="w-space-md h-space-md" aria-hidden="true" />
+                    <FileText className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                     <span>{strings.reportCards.approvePublishButton}</span>
                   </button>
                 </div>
@@ -849,22 +849,22 @@ export function ReportCardsPage() {
                           className="w-space-md h-space-md rounded-sm border-border text-primary"
                         />
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.rank}
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.student}
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.average}
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.remark}
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.version}
                       </th>
-                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                      <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                         {strings.reportCards.columns.status}
                       </th>
                     </tr>
@@ -888,24 +888,24 @@ export function ReportCardsPage() {
                             className="w-space-md h-space-md rounded-sm border-border text-primary"
                           />
                         </td>
-                        <td className="px-space-md py-space-md text-body-md text-text tabular-nums">
+                        <td className="px-space-md py-space-md text-body-md text-text tabular-nums whitespace-nowrap">
                           {card.snapshot.showRank && card.snapshot.rank !== null
                             ? card.snapshot.rank
                             : DISPLAY_DASH}
                         </td>
-                        <td className="px-space-md py-space-md text-body-medium text-text">
+                        <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                           {card.snapshot.studentName}
                         </td>
-                        <td className="px-space-md py-space-md font-heading text-heading-sm text-text tabular-nums">
+                        <td className="px-space-md py-space-md font-heading text-heading-sm text-text tabular-nums whitespace-nowrap">
                           {formatMark(card.snapshot.average)}
                         </td>
-                        <td className="px-space-md py-space-md text-body-md text-text">
+                        <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                           {card.snapshot.remark ?? DISPLAY_DASH}
                         </td>
-                        <td className="px-space-md py-space-md text-label-md text-text-muted tabular-nums">
+                        <td className="px-space-md py-space-md text-label-md text-text-muted tabular-nums whitespace-nowrap">
                           v{card.version}
                         </td>
-                        <td className="px-space-md py-space-md">
+                        <td className="px-space-md py-space-md whitespace-nowrap">
                           <StatusChip
                             label={strings.reportCards.statuses[card.status]}
                             tone={card.status === 'published' ? 'success' : 'outline'}
@@ -931,7 +931,7 @@ export function ReportCardsPage() {
           onClick={() => setShowPublishModal(false)}
         >
           <div
-            className="w-full max-w-lg bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-col gap-space-xs">
@@ -956,7 +956,7 @@ export function ReportCardsPage() {
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-space-sm pt-space-sm">
+            <div className="flex flex-wrap items-center justify-end gap-space-sm pt-space-sm">
               <button
                 type="button"
                 onClick={() => setShowPublishModal(false)}

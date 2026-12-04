@@ -7,7 +7,7 @@
 @layer base {
   html,
   body {
-    @apply bg-background text-text font-body text-body-md antialiased;
+    @apply bg-background text-text font-body text-body-md antialiased overflow-x-hidden;
   }
 
   h1,

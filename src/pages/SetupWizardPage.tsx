@@ -954,7 +954,7 @@ export function SetupWizardPage() {
         {/* Left Vertical 6-step Stepper matching A02 */}
         <nav
           aria-label={strings.setup.stepsNavLabel}
-          className="lg:col-span-3 flex flex-row lg:flex-col gap-space-xs overflow-x-auto pb-space-xs lg:pb-0"
+          className="lg:col-span-3 flex flex-row lg:flex-col gap-space-xs overflow-x-auto bg-surface border border-border rounded-card p-space-xs lg:bg-transparent lg:border-0 lg:p-0"
         >
           {stepMeta.map((item) => {
             const isActive = item.num === step;
@@ -996,7 +996,7 @@ export function SetupWizardPage() {
         </nav>
 
         {/* Right Step Content Column */}
-        <div className="lg:col-span-9 flex flex-col gap-space-lg">
+        <div className="lg:col-span-9 flex flex-col gap-space-lg min-w-0">
           {stepError ? (
             <div
               role="alert"
@@ -1019,7 +1019,7 @@ export function SetupWizardPage() {
 
           {/* STEP 1: School info & sections */}
           {step === 1 ? (
-            <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-lg">
+            <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-lg">
               <div className="flex flex-col gap-space-xs">
                 <label htmlFor="wizard-school-name" className="text-label-lg text-text">
                   {strings.setup.schoolStep.schoolNameLabel}
@@ -1107,8 +1107,8 @@ export function SetupWizardPage() {
           {/* STEP 2: Academic year matching A02 • Academic year setup.png */}
           {step === 2 ? (
             <div className="flex flex-col gap-space-md">
-              <div className="flex flex-wrap items-center justify-between gap-space-md">
-                <div className="flex items-center gap-space-md">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-space-xs sm:gap-space-md">
                   <label htmlFor="wizard-year-label" className="text-label-lg text-text">
                     {strings.setup.yearStep.yearLabel}
                   </label>
@@ -1121,7 +1121,7 @@ export function SetupWizardPage() {
                       setYearDraft((prev) => ({ ...prev, label: e.target.value }))
                     }
                     placeholder={strings.setup.yearStep.yearPlaceholder}
-                    className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border font-heading text-heading-sm text-text tabular-nums focus:border-primary focus:outline-none"
+                    className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border font-heading text-heading-sm text-text tabular-nums focus:border-primary focus:outline-none"
                   />
                 </div>
 
@@ -1133,7 +1133,7 @@ export function SetupWizardPage() {
                     setYearDraft({ ...defaults, id: yearDraft.id });
                     setExpandedTerms({ term_1: true, term_2: false, term_3: false });
                   }}
-                  className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md transition-colors duration-state-change"
+                  className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md transition-colors duration-state-change"
                 >
                   {strings.setup.yearStep.resetDefaults}
                 </button>
@@ -1149,7 +1149,7 @@ export function SetupWizardPage() {
                 return (
                   <section
                     key={term.id}
-                    className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md"
+                    className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-space-md">
                       <div className="flex flex-wrap items-baseline gap-space-md">
@@ -1346,9 +1346,9 @@ export function SetupWizardPage() {
           {/* STEP 3: Levels and classes */}
           {step === 3 ? (
             <div className="flex flex-col gap-space-md">
-              <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
-                <div className="flex flex-wrap items-end justify-between gap-space-md">
-                  <div className="flex flex-wrap items-end gap-space-sm flex-1">
+              <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-sm sm:gap-space-md">
+                  <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm flex-1">
                     <div className="flex flex-col gap-space-xs">
                       <label htmlFor="new-level-section" className="text-label-md text-text-muted">
                         {strings.setup.classesStep.sectionLabel}
@@ -1358,7 +1358,7 @@ export function SetupWizardPage() {
                         disabled={!canWrite}
                         value={newLevelSection}
                         onChange={(e) => setNewLevelSection(e.target.value as SectionType)}
-                        className="min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                        className="w-full sm:w-auto min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                       >
                         {(sections.length > 0
                           ? sections.map((s) => s.type)
@@ -1382,7 +1382,7 @@ export function SetupWizardPage() {
                         value={newLevelName}
                         onChange={(e) => setNewLevelName(e.target.value)}
                         placeholder={strings.setup.classesStep.levelNamePlaceholder}
-                        className="min-h-touch px-space-md py-space-sm rounded-control bg-background border border-border text-body-md text-text"
+                        className="w-full min-h-touch px-space-md py-space-sm rounded-control bg-background border border-border text-body-md text-text"
                       />
                     </div>
 
@@ -1390,9 +1390,9 @@ export function SetupWizardPage() {
                       type="button"
                       disabled={!canWrite || !newLevelName.trim()}
                       onClick={handleAddLevel}
-                      className="min-h-touch px-space-md py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change"
+                      className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center justify-center gap-space-xs text-label-lg transition-colors duration-state-change"
                     >
-                      <Plus className="w-space-md h-space-md" aria-hidden="true" />
+                      <Plus className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                       <span>{strings.setup.classesStep.addLevelButton}</span>
                     </button>
                   </div>
@@ -1401,7 +1401,7 @@ export function SetupWizardPage() {
                     type="button"
                     disabled={!canWrite}
                     onClick={handleAddPresetLevels}
-                    className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md transition-colors duration-state-change"
+                    className="w-full lg:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md transition-colors duration-state-change"
                   >
                     {strings.setup.classesStep.addPresetButton}
                   </button>
@@ -1422,7 +1422,7 @@ export function SetupWizardPage() {
                     return (
                       <section
                         key={level.id}
-                        className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md"
+                        className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md"
                       >
                         <div className="flex items-center justify-between gap-space-md pb-space-sm border-b border-border">
                           <div className="flex items-center gap-space-sm">
@@ -1471,7 +1471,7 @@ export function SetupWizardPage() {
                         )}
 
                         {canWrite ? (
-                          <div className="flex flex-wrap items-center gap-space-sm">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-space-sm">
                             <input
                               type="text"
                               value={newClassByLevel[level.id] ?? ''}
@@ -1482,15 +1482,15 @@ export function SetupWizardPage() {
                                 }))
                               }
                               placeholder={strings.setup.classesStep.classNamePlaceholder}
-                              className="min-h-touch px-space-md py-space-sm rounded-control bg-background border border-border text-body-md text-text"
+                              className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-background border border-border text-body-md text-text"
                             />
                             <button
                               type="button"
                               disabled={!(newClassByLevel[level.id] ?? '').trim()}
                               onClick={() => handleAddClass(level.id)}
-                              className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-md"
+                              className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center justify-center gap-space-xs text-label-md"
                             >
-                              <Plus className="w-space-md h-space-md" aria-hidden="true" />
+                              <Plus className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                               <span>{strings.setup.classesStep.addClassButton}</span>
                             </button>
                           </div>
@@ -1506,7 +1506,7 @@ export function SetupWizardPage() {
           {/* STEP 4: Subjects and coefficients */}
           {step === 4 ? (
             <div className="flex flex-col gap-space-lg">
-              <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+              <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
                 <div className="flex flex-wrap items-center justify-between gap-space-md">
                   <h2 className="font-heading text-heading-sm text-text">
                     {strings.setup.subjectsStep.addSubjectHeading}
@@ -1611,7 +1611,7 @@ export function SetupWizardPage() {
                 )}
               </section>
 
-              <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+              <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
                 <div className="flex flex-wrap items-end justify-between gap-space-md">
                   <div className="flex flex-col gap-space-xs">
                     <h2 className="font-heading text-heading-sm text-text">
@@ -1623,7 +1623,7 @@ export function SetupWizardPage() {
                   </div>
 
                   {classesDraft.length > 0 ? (
-                    <div className="flex flex-wrap items-center gap-space-sm">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-space-sm w-full sm:w-auto">
                       <label htmlFor="step4-class-select" className="text-label-md text-text-muted">
                         {strings.setup.subjectsStep.selectClassLabel}
                       </label>
@@ -1631,7 +1631,7 @@ export function SetupWizardPage() {
                         id="step4-class-select"
                         value={selectedClassIdForSubjects}
                         onChange={(e) => setSelectedClassIdForSubjects(e.target.value)}
-                        className="min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                        className="w-full sm:w-auto min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                       >
                         {classesDraft.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -1643,7 +1643,7 @@ export function SetupWizardPage() {
                         <button
                           type="button"
                           onClick={applySelectedClassSubjectsToAll}
-                          className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
+                          className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
                         >
                           {strings.setup.subjectsStep.applyToAllClasses}
                         </button>
@@ -1743,11 +1743,11 @@ export function SetupWizardPage() {
                   </span>
                 </div>
 
-                <div className="inline-flex rounded-control border border-border bg-background p-space-xs gap-space-xs">
+                <div className="flex sm:inline-flex w-full sm:w-auto rounded-control border border-border bg-background p-space-xs gap-space-xs">
                   <button
                     type="button"
                     onClick={() => setPeopleTab('teachers')}
-                    className={`min-h-touch px-space-md py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
+                    className={`flex-1 sm:flex-none min-h-touch px-space-md py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
                       peopleTab === 'teachers'
                         ? 'bg-primary text-on-primary'
                         : 'text-text-muted hover:text-text'
@@ -1758,7 +1758,7 @@ export function SetupWizardPage() {
                   <button
                     type="button"
                     onClick={() => setPeopleTab('students')}
-                    className={`min-h-touch px-space-md py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
+                    className={`flex-1 sm:flex-none min-h-touch px-space-md py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
                       peopleTab === 'students'
                         ? 'bg-primary text-on-primary'
                         : 'text-text-muted hover:text-text'
@@ -2024,7 +2024,7 @@ export function SetupWizardPage() {
                   </div>
 
                   {/* Class teachers card */}
-                  <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+                  <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
                     <div className="flex flex-col gap-space-xs">
                       <h2 className="font-heading text-heading-sm text-text">
                         {strings.setup.assignStep.classTeachersHeading}
@@ -2041,7 +2041,7 @@ export function SetupWizardPage() {
                         return (
                           <div
                             key={cls.id}
-                            className="py-space-sm flex flex-wrap items-center justify-between gap-space-md"
+                            className="py-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md"
                           >
                             <div className="flex items-center gap-space-sm">
                               <span className="text-body-medium text-text">{cls.name}</span>
@@ -2054,13 +2054,13 @@ export function SetupWizardPage() {
                               ) : null}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-space-sm">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-space-sm w-full sm:w-auto">
                               <select
                                 aria-label={`${strings.setup.assignStep.classTeacherColumn} ${cls.name}`}
                                 disabled={!canWrite}
                                 value={cls.classTeacherId ?? ''}
                                 onChange={(e) => updateClassTeacher(cls.id, e.target.value)}
-                                className="min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                                className="w-full sm:w-auto min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                               >
                                 <option value="">
                                   {strings.setup.assignStep.unassignedOption}
@@ -2078,7 +2078,7 @@ export function SetupWizardPage() {
                                   onClick={() =>
                                     applyClassTeacherToSubjects(cls.id, cls.classTeacherId!)
                                   }
-                                  className="min-h-touch px-space-sm py-space-xs rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
+                                  className="w-full sm:w-auto min-h-touch px-space-sm py-space-xs rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
                                 >
                                   {strings.setup.assignStep.applyToClassSubjects}
                                 </button>
@@ -2091,7 +2091,7 @@ export function SetupWizardPage() {
                   </section>
 
                   {/* Subject teachers grid per class */}
-                  <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md">
+                  <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md">
                     <div className="flex flex-col gap-space-xs">
                       <h2 className="font-heading text-heading-sm text-text">
                         {strings.setup.assignStep.subjectMatrixHeading}
@@ -2131,7 +2131,7 @@ export function SetupWizardPage() {
                                           </span>
                                         ) : null}
                                       </td>
-                                      <td className="px-space-md py-space-sm text-label-md text-text-muted tabular-nums">
+                                      <td className="px-space-md py-space-sm text-label-md text-text-muted tabular-nums whitespace-nowrap">
                                         {strings.setup.subjectsStep.coefficientLabel}{' '}
                                         {cs.coefficient}
                                       </td>
@@ -2178,7 +2178,7 @@ export function SetupWizardPage() {
           ) : null}
 
           {/* Wizard Footer matching A02 */}
-          <footer className="pt-space-md border-t border-border flex items-center justify-between gap-space-md">
+          <footer className="pt-space-md border-t border-border flex flex-wrap items-center justify-between gap-space-sm sm:gap-space-md">
             <button
               type="button"
               disabled={step === 1 || saving}

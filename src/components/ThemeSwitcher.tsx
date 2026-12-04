@@ -15,7 +15,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
     <div
       role="radiogroup"
       aria-label={strings.theme.label}
-      className="inline-flex items-center rounded-control bg-background border border-border p-space-xs gap-space-xs"
+      className="inline-flex items-center rounded-control bg-background border border-border p-space-xs gap-space-xs max-w-full"
     >
       {OPTIONS.map(({ value, label, Icon }) => {
         const selected = mode === value;
@@ -25,9 +25,10 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
             type="button"
             role="radio"
             aria-checked={selected}
+            title={label}
             onClick={() => setMode(value)}
             className={`inline-flex items-center justify-center gap-space-xs rounded-sm transition-colors duration-state-change min-h-touch ${
-              compact ? 'px-space-sm py-space-xs' : 'px-space-md py-space-sm'
+              compact ? 'px-space-sm py-space-xs' : 'px-space-sm sm:px-space-md py-space-sm'
             } ${
               selected
                 ? 'bg-primary-soft text-primary text-label-sm'
@@ -35,7 +36,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
             }`}
           >
             <Icon className="w-space-md h-space-md shrink-0" aria-hidden="true" />
-            <span>{label}</span>
+            <span className={compact ? 'sr-only sm:not-sr-only' : undefined}>{label}</span>
           </button>
         );
       })}

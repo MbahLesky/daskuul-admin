@@ -5,7 +5,7 @@ export function LoadingState({ message = strings.common.loading }: { message?: s
   return (
     <div
       role="status"
-      className="bg-surface border border-border rounded-card p-space-xl flex flex-col items-center justify-center gap-space-md text-center"
+      className="bg-surface border border-border rounded-card p-space-lg sm:p-space-xl flex flex-col items-center justify-center gap-space-md text-center"
     >
       <Loader2 className="w-space-lg h-space-lg text-primary animate-spin" aria-hidden="true" />
       <p className="text-body-md text-text-muted">{message}</p>
@@ -25,7 +25,7 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="bg-surface border border-border rounded-card p-space-xl flex flex-col items-center justify-center gap-space-md text-center">
+    <div className="bg-surface border border-border rounded-card p-space-lg sm:p-space-xl flex flex-col items-center justify-center gap-space-md text-center">
       <div className="w-space-xxl h-space-xxl rounded-pill bg-muted-surface text-text-muted flex items-center justify-center">
         <Inbox className="w-space-lg h-space-lg" aria-hidden="true" />
       </div>
@@ -58,7 +58,7 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="bg-surface border border-border rounded-card p-space-xl flex flex-col items-center justify-center gap-space-md text-center"
+      className="bg-surface border border-border rounded-card p-space-lg sm:p-space-xl flex flex-col items-center justify-center gap-space-md text-center"
     >
       <div className="w-space-xxl h-space-xxl rounded-pill bg-error-soft text-error flex items-center justify-center">
         <AlertCircle className="w-space-lg h-space-lg" aria-hidden="true" />

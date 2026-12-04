@@ -254,9 +254,9 @@ export function AttendancePage() {
             type="button"
             disabled={filteredSessions.length === 0}
             onClick={() => void handleExportCsv()}
-            className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center gap-space-xs text-label-lg"
+            className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft disabled:text-text-muted inline-flex items-center justify-center gap-space-xs text-label-lg"
           >
-            <Download className="w-space-md h-space-md" aria-hidden="true" />
+            <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
             <span>{strings.attendance.exportCsvButton}</span>
           </button>
         }
@@ -287,49 +287,47 @@ export function AttendancePage() {
       />
 
       {/* Filters */}
-      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm flex flex-wrap items-end justify-between gap-space-md">
-        <div className="flex flex-wrap items-end gap-space-sm">
-          <div className="flex flex-col gap-space-xs">
-            <label htmlFor="att-class-filter" className="text-label-md text-text-muted">
-              {strings.attendance.classFilterLabel}
-            </label>
-            <select
-              id="att-class-filter"
-              value={classFilter}
-              onChange={(e) => setClassFilter(e.target.value)}
-              className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
-            >
-              <option value="">{strings.users.allClasses}</option>
-              {workspace.classes.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
+      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm sm:gap-space-md">
+        <div className="flex flex-col gap-space-xs">
+          <label htmlFor="att-class-filter" className="text-label-md text-text-muted">
+            {strings.attendance.classFilterLabel}
+          </label>
+          <select
+            id="att-class-filter"
+            value={classFilter}
+            onChange={(e) => setClassFilter(e.target.value)}
+            className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+          >
+            <option value="">{strings.users.allClasses}</option>
+            {workspace.classes.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-          <div className="flex flex-col gap-space-xs">
-            <label htmlFor="att-date-filter" className="text-label-md text-text-muted">
-              {strings.attendance.dateFilterLabel}
-            </label>
-            <div className="flex items-center gap-space-xs">
-              <input
-                id="att-date-filter"
-                type="date"
-                value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
-                className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text tabular-nums"
-              />
-              {dateFilter ? (
-                <button
-                  type="button"
-                  onClick={() => setDateFilter('')}
-                  className="min-h-touch px-space-sm py-space-xs rounded-control bg-surface border border-border text-label-md text-primary hover:bg-primary-soft"
-                >
-                  {strings.attendance.allDatesButton}
-                </button>
-              ) : null}
-            </div>
+        <div className="flex flex-col gap-space-xs">
+          <label htmlFor="att-date-filter" className="text-label-md text-text-muted">
+            {strings.attendance.dateFilterLabel}
+          </label>
+          <div className="flex items-center gap-space-xs">
+            <input
+              id="att-date-filter"
+              type="date"
+              value={dateFilter}
+              onChange={(e) => setDateFilter(e.target.value)}
+              className="flex-1 sm:flex-none w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text tabular-nums"
+            />
+            {dateFilter ? (
+              <button
+                type="button"
+                onClick={() => setDateFilter('')}
+                className="min-h-touch px-space-sm py-space-xs rounded-control bg-surface border border-border text-label-md text-primary hover:bg-primary-soft shrink-0"
+              >
+                {strings.attendance.allDatesButton}
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
@@ -344,22 +342,22 @@ export function AttendancePage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-background border-b border-border">
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.date}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.className}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.subject}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.topic}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.status}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.attendance.sessionsColumns.action}
                 </th>
               </tr>
@@ -367,13 +365,13 @@ export function AttendancePage() {
             <tbody className="divide-y divide-border">
               {filteredSessions.map((session) => (
                 <tr key={session.id}>
-                  <td className="px-space-md py-space-md text-body-md text-text tabular-nums">
+                  <td className="px-space-md py-space-md text-body-md text-text tabular-nums whitespace-nowrap">
                     {session.date}
                   </td>
-                  <td className="px-space-md py-space-md text-body-medium text-text">
+                  <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                     {classesById.get(session.classId)?.name ?? session.classId}
                   </td>
-                  <td className="px-space-md py-space-md text-body-md text-text">
+                  <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                     {session.subjectId
                       ? subjectsById.get(session.subjectId)?.name ?? session.subjectId
                       : strings.attendance.dailyRollCall}
@@ -381,13 +379,13 @@ export function AttendancePage() {
                   <td className="px-space-md py-space-md text-body-md text-text-muted">
                     {session.topic ?? strings.common.dash}
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <StatusChip
                       label={strings.attendance.sessionStatuses[session.status]}
                       tone={session.status === 'submitted' ? 'primary' : 'warning'}
                     />
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => {
@@ -418,7 +416,7 @@ export function AttendancePage() {
           onClick={() => setActiveSession(null)}
         >
           <div
-            className="w-full max-w-lg h-full bg-surface border-l border-border p-space-lg overflow-y-auto flex flex-col gap-space-md"
+            className="w-full sm:max-w-lg h-full bg-surface border-l border-border p-space-md sm:p-space-lg overflow-y-auto flex flex-col gap-space-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-space-md">
@@ -547,7 +545,7 @@ export function AttendancePage() {
             </div>
 
             {editing ? (
-              <div className="flex items-center justify-end gap-space-sm">
+              <div className="flex flex-wrap items-center justify-end gap-space-sm">
                 <button
                   type="button"
                   onClick={() => setEditing(false)}

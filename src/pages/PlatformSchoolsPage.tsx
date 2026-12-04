@@ -107,12 +107,12 @@ export function PlatformSchoolsPage() {
       />
 
       {/* Counts KPIs */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-space-sm sm:gap-space-md">
         <article className="bg-surface border border-border rounded-card p-space-md flex flex-col gap-space-xs">
           <span className="text-label-md text-text-muted">
             {strings.platformAdmin.totalSchools}
           </span>
-          <span className="font-heading text-heading-xl text-text tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-text tabular-nums">
             {counts.total}
           </span>
         </article>
@@ -120,7 +120,7 @@ export function PlatformSchoolsPage() {
           <span className="text-label-md text-text-muted">
             {strings.platformAdmin.activeSchools}
           </span>
-          <span className="font-heading text-heading-xl text-success tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-success tabular-nums">
             {counts.active}
           </span>
         </article>
@@ -128,7 +128,7 @@ export function PlatformSchoolsPage() {
           <span className="text-label-md text-text-muted">
             {strings.platformAdmin.pendingSchools}
           </span>
-          <span className="font-heading text-heading-xl text-warning tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-warning tabular-nums">
             {counts.pending}
           </span>
         </article>
@@ -136,13 +136,13 @@ export function PlatformSchoolsPage() {
           <span className="text-label-md text-text-muted">
             {strings.platformAdmin.suspendedSchools}
           </span>
-          <span className="font-heading text-heading-xl text-error tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-error tabular-nums">
             {counts.suspended}
           </span>
         </article>
       </section>
 
-      <div className="flex flex-wrap items-end gap-space-md">
+      <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm sm:gap-space-md">
         <div className="flex flex-col gap-space-xs">
           <label htmlFor="plat-status-filter" className="text-label-md text-text-muted">
             {strings.platformAdmin.statusFilterLabel}
@@ -151,7 +151,7 @@ export function PlatformSchoolsPage() {
             id="plat-status-filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | SchoolStatus)}
-            className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+            className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
           >
             <option value="all">{strings.common.all}</option>
             <option value="pending">{strings.schoolStatus.pending}</option>
@@ -166,7 +166,7 @@ export function PlatformSchoolsPage() {
           onChange={(e) => setReasonNote(e.target.value)}
           placeholder={strings.platformAdmin.reasonPromptPlaceholder}
           aria-label={strings.platformAdmin.reasonPromptPlaceholder}
-          className="flex-1 min-w-0 max-w-md min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+          className="w-full sm:flex-1 min-w-0 sm:max-w-md min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
         />
       </div>
 
@@ -190,19 +190,19 @@ export function PlatformSchoolsPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-background border-b border-border">
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.platformAdmin.columns.school}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.platformAdmin.columns.status}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.platformAdmin.columns.sections}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.platformAdmin.columns.created}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.platformAdmin.columns.actions}
                 </th>
               </tr>
@@ -210,10 +210,10 @@ export function PlatformSchoolsPage() {
             <tbody className="divide-y divide-border">
               {filtered.map((school) => (
                 <tr key={school.id}>
-                  <td className="px-space-md py-space-md text-body-medium text-text">
+                  <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                     {school.name}
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <StatusChip
                       label={strings.schoolStatus[school.status]}
                       tone={
@@ -229,10 +229,10 @@ export function PlatformSchoolsPage() {
                     {school.sections.map((s) => strings.sections[s.type]).join(', ') ||
                       strings.common.dash}
                   </td>
-                  <td className="px-space-md py-space-md text-label-md text-text-muted tabular-nums">
+                  <td className="px-space-md py-space-md text-label-md text-text-muted tabular-nums whitespace-nowrap">
                     {school.createdAt.toLocaleDateString('en-GB')}
                   </td>
-                  <td className="px-space-md py-space-md">
+                  <td className="px-space-md py-space-md whitespace-nowrap">
                     <div className="flex flex-wrap items-center gap-space-sm">
                       {school.status === 'pending' ? (
                         <button

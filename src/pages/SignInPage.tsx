@@ -173,12 +173,12 @@ export function SignInPage() {
           : strings.auth.signInButton;
 
   return (
-    <div className="min-h-screen bg-background text-text flex flex-col justify-between p-space-lg">
-      <header className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-space-md">
-        <div className="flex items-center gap-space-sm">
+    <div className="min-h-screen bg-background text-text flex flex-col justify-between p-space-md sm:p-space-lg">
+      <header className="max-w-5xl w-full mx-auto flex items-center justify-between gap-space-sm">
+        <div className="flex items-center gap-space-sm min-w-0">
           <BrandMark size="sm" subtitle={strings.brand.adminPortal} />
           {useEmulators ? (
-            <span className="px-space-sm py-space-xs rounded-pill bg-muted-surface text-text-muted text-label-md">
+            <span className="hidden sm:inline-flex px-space-sm py-space-xs rounded-pill bg-muted-surface text-text-muted text-label-md">
               {strings.common.emulatorMode}
             </span>
           ) : null}
@@ -186,24 +186,26 @@ export function SignInPage() {
         <ThemeSwitcher compact />
       </header>
 
-      <main className="flex-1 flex items-center justify-center py-space-xl">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-          {/* Left Hero Column + Prominent Quick Demo Sign-In */}
-          <section className="lg:col-span-6 flex flex-col gap-space-lg">
+      <main className="flex-1 flex items-center justify-center py-space-md sm:py-space-xl">
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-start">
+          {/* Left Hero Column + Prominent Quick Demo Sign-In (below Sign-In card on phones) */}
+          <section className="order-2 lg:order-1 lg:col-span-6 flex flex-col gap-space-md sm:gap-space-lg">
             <div className="flex flex-col gap-space-sm">
               <div>
                 <span className="inline-flex items-center px-space-sm py-space-xs rounded-pill bg-primary-soft text-primary text-label-md">
                   {strings.signInHero.badge}
                 </span>
               </div>
-              <h2 className="font-heading text-heading-xl text-text">
+              <h2 className="font-heading text-heading-lg sm:text-heading-xl text-text">
                 {strings.signInHero.heading}
               </h2>
-              <p className="text-body-lg text-text-muted">{strings.signInHero.subtitle}</p>
+              <p className="text-body-md sm:text-body-lg text-text-muted">
+                {strings.signInHero.subtitle}
+              </p>
             </div>
 
             {demoAccounts.length > 0 ? (
-              <div className="bg-surface border border-primary/25 rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+              <div className="bg-surface border border-primary/25 rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
                 <div className="flex items-start gap-space-sm">
                   <div
                     className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
@@ -283,10 +285,10 @@ export function SignInPage() {
             <MobileAppDownloadCard compact />
           </section>
 
-          {/* Right Auth Card (Sign In / Create Account / Reset) */}
+          {/* Right Auth Card (first on phones so users sign in immediately) */}
           <section
             aria-labelledby="sign-in-heading"
-            className="lg:col-span-6 w-full max-w-md lg:max-w-none mx-auto bg-surface border border-border rounded-card p-space-xl shadow-sm flex flex-col gap-space-lg"
+            className="order-1 lg:order-2 lg:col-span-6 w-full max-w-md lg:max-w-none mx-auto bg-surface border border-border rounded-card p-space-md sm:p-space-xl shadow-sm flex flex-col gap-space-md sm:gap-space-lg"
           >
             <div className="flex flex-col gap-space-xs">
               <h1 id="sign-in-heading" className="font-heading text-heading-lg text-text">

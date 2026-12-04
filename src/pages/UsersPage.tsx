@@ -393,8 +393,8 @@ export function UsersPage() {
       {/* STUDENTS TAB */}
       {activeTab === 'students' ? (
         <div className="flex flex-col gap-space-md">
-          <div className="flex flex-wrap items-end justify-between gap-space-md">
-            <div className="flex flex-wrap items-end gap-space-sm flex-1">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-sm sm:gap-space-md">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-space-sm flex-1 min-w-0">
               <div className="relative flex-1 min-w-0">
                 <Search
                   className="w-space-md h-space-md text-text-muted absolute left-space-sm top-1/2 -translate-y-1/2 pointer-events-none"
@@ -414,7 +414,7 @@ export function UsersPage() {
                 aria-label={strings.users.classFilterLabel}
                 value={classFilter}
                 onChange={(e) => setClassFilter(e.target.value)}
-                className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
+                className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-body-md text-text"
               >
                 <option value="">{strings.users.allClasses}</option>
                 {workspace.classes.map((c) => (
@@ -425,21 +425,21 @@ export function UsersPage() {
               </select>
             </div>
 
-            <div className="flex flex-wrap items-center gap-space-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-space-sm w-full lg:w-auto">
               <button
                 type="button"
                 onClick={() => navigate('/csv?kind=students')}
-                className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-lg"
+                className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-lg"
               >
-                <Upload className="w-space-md h-space-md" aria-hidden="true" />
+                <Upload className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                 <span>{strings.users.importCsv}</span>
               </button>
               <button
                 type="button"
                 onClick={handleExportLinkCodes}
-                className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-lg"
+                className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-lg"
               >
-                <Download className="w-space-md h-space-md" aria-hidden="true" />
+                <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                 <span>{strings.users.exportLinkCodes}</span>
               </button>
             </div>
@@ -457,22 +457,22 @@ export function UsersPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-background border-b border-border">
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.name}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.className}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.matricule}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.guardians}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.status}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.linkCode}
                     </th>
                   </tr>
@@ -491,26 +491,26 @@ export function UsersPage() {
                         }}
                         className="hover:bg-background cursor-pointer transition-colors duration-state-change"
                       >
-                        <td className="px-space-md py-space-md text-body-medium text-text">
+                        <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                           {student.firstName} {student.lastName}
                         </td>
-                        <td className="px-space-md py-space-md text-body-md text-text">
+                        <td className="px-space-md py-space-md text-body-md text-text whitespace-nowrap">
                           {cls?.name ?? strings.common.dash}
                         </td>
-                        <td className="px-space-md py-space-md text-body-md text-text-muted tabular-nums">
+                        <td className="px-space-md py-space-md text-body-md text-text-muted tabular-nums whitespace-nowrap">
                           {student.matricule ?? strings.common.dash}
                         </td>
-                        <td className="px-space-md py-space-md text-body-md text-text tabular-nums">
+                        <td className="px-space-md py-space-md text-body-md text-text tabular-nums whitespace-nowrap">
                           {guardiansCount}
                         </td>
-                        <td className="px-space-md py-space-md">
+                        <td className="px-space-md py-space-md whitespace-nowrap">
                           <StatusChip
                             label={strings.users.studentStatuses[student.status]}
                             tone={student.status === 'active' ? 'success' : 'muted'}
                           />
                         </td>
                         <td
-                          className="px-space-md py-space-md"
+                          className="px-space-md py-space-md whitespace-nowrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {activeCode ? (
@@ -560,8 +560,8 @@ export function UsersPage() {
       {/* TEACHERS TAB */}
       {activeTab === 'teachers' ? (
         <div className="flex flex-col gap-space-md">
-          <div className="flex flex-wrap items-center justify-between gap-space-md">
-            <div className="relative flex-1 min-w-0 max-w-md">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md">
+            <div className="relative flex-1 min-w-0 sm:max-w-md">
               <Search
                 className="w-space-md h-space-md text-text-muted absolute left-space-sm top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
@@ -579,9 +579,9 @@ export function UsersPage() {
             <button
               type="button"
               onClick={() => navigate('/csv?kind=teachers')}
-              className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-xs text-label-lg"
+              className="w-full sm:w-auto min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-lg"
             >
-              <Upload className="w-space-md h-space-md" aria-hidden="true" />
+              <Upload className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.users.importCsv}</span>
             </button>
           </div>
@@ -598,19 +598,19 @@ export function UsersPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-background border-b border-border">
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.name}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.email}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.phone}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.account}
                     </th>
-                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.users.columns.status}
                     </th>
                   </tr>
@@ -625,16 +625,16 @@ export function UsersPage() {
                       }}
                       className="hover:bg-background cursor-pointer transition-colors duration-state-change"
                     >
-                      <td className="px-space-md py-space-md text-body-medium text-text">
+                      <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                         {teacher.firstName} {teacher.lastName}
                       </td>
-                      <td className="px-space-md py-space-md text-body-md text-text-muted">
+                      <td className="px-space-md py-space-md text-body-md text-text-muted whitespace-nowrap">
                         {teacher.email ?? strings.common.dash}
                       </td>
-                      <td className="px-space-md py-space-md text-body-md text-text-muted tabular-nums">
+                      <td className="px-space-md py-space-md text-body-md text-text-muted tabular-nums whitespace-nowrap">
                         {teacher.phone ?? strings.common.dash}
                       </td>
-                      <td className="px-space-md py-space-md">
+                      <td className="px-space-md py-space-md whitespace-nowrap">
                         <StatusChip
                           label={
                             teacher.accountUid
@@ -644,7 +644,7 @@ export function UsersPage() {
                           tone={teacher.accountUid ? 'primary' : 'outline'}
                         />
                       </td>
-                      <td className="px-space-md py-space-md">
+                      <td className="px-space-md py-space-md whitespace-nowrap">
                         <StatusChip
                           label={strings.users.teacherStatuses[teacher.status]}
                           tone={teacher.status === 'active' ? 'success' : 'muted'}
@@ -671,16 +671,16 @@ export function UsersPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-background border-b border-border">
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.users.columns.parent}
                   </th>
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.users.columns.student}
                   </th>
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.users.columns.relationship}
                   </th>
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.users.columns.actions}
                   </th>
                 </tr>
@@ -690,18 +690,18 @@ export function UsersPage() {
                   const student = studentsById.get(link.studentId);
                   return (
                     <tr key={link.id}>
-                      <td className="px-space-md py-space-md text-body-md text-text tabular-nums">
+                      <td className="px-space-md py-space-md text-body-md text-text tabular-nums whitespace-nowrap">
                         {link.parentUid}
                       </td>
-                      <td className="px-space-md py-space-md text-body-medium text-text">
+                      <td className="px-space-md py-space-md text-body-medium text-text whitespace-nowrap">
                         {student
                           ? `${student.firstName} ${student.lastName}`
                           : link.studentId}
                       </td>
-                      <td className="px-space-md py-space-md text-body-md text-text-muted">
+                      <td className="px-space-md py-space-md text-body-md text-text-muted whitespace-nowrap">
                         {link.relationship}
                       </td>
-                      <td className="px-space-md py-space-md">
+                      <td className="px-space-md py-space-md whitespace-nowrap">
                         <button
                           type="button"
                           disabled={!canWrite || busyKey === `rev-link-${link.id}`}
@@ -732,10 +732,10 @@ export function UsersPage() {
             {pendingRequests.map((req) => (
               <article
                 key={req.id}
-                className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-md"
+                className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-md"
               >
                 <div className="flex flex-wrap items-start justify-between gap-space-md">
-                  <div className="flex flex-col gap-space-xs">
+                  <div className="flex flex-col gap-space-xs min-w-0">
                     <h2 className="font-heading text-heading-sm text-text">
                       {req.parentName} → {req.studentName}
                     </h2>
@@ -746,7 +746,7 @@ export function UsersPage() {
                   <StatusChip label={strings.schoolStatus.pending} tone="warning" />
                 </div>
 
-                <div className="flex flex-wrap items-end gap-space-md">
+                <div className="flex flex-col sm:flex-row sm:items-end gap-space-md">
                   <div className="flex flex-col gap-space-xs flex-1 min-w-0">
                     <label
                       htmlFor={`req-student-${req.id}`}
@@ -763,7 +763,7 @@ export function UsersPage() {
                           [req.id]: e.target.value,
                         }))
                       }
-                      className="min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                      className="w-full min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                     >
                       <option value="">{strings.users.selectStudentOption}</option>
                       {workspace.students.map((s) => (
@@ -774,12 +774,12 @@ export function UsersPage() {
                     </select>
                   </div>
 
-                  <div className="flex items-center gap-space-sm">
+                  <div className="flex flex-wrap items-center gap-space-sm w-full sm:w-auto">
                     <button
                       type="button"
                       disabled={!canWrite || busyKey === `req-${req.id}`}
                       onClick={() => void handleReviewRequest(req.id, 'rejected')}
-                      className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-error hover:bg-error-soft text-label-lg"
+                      className="flex-1 sm:flex-none min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-error hover:bg-error-soft text-label-lg"
                     >
                       {strings.users.rejectRequest}
                     </button>
@@ -791,7 +791,7 @@ export function UsersPage() {
                         !(requestStudentSelection[req.id] ?? req.studentId)
                       }
                       onClick={() => void handleReviewRequest(req.id, 'approved')}
-                      className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg"
+                      className="flex-1 sm:flex-none min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg"
                     >
                       {strings.users.approveRequest}
                     </button>
@@ -813,7 +813,7 @@ export function UsersPage() {
           onClick={() => setSelectedStudentId(null)}
         >
           <div
-            className="w-full max-w-md h-full bg-surface border-l border-border p-space-lg overflow-y-auto flex flex-col gap-space-lg"
+            className="w-full sm:max-w-md h-full bg-surface border-l border-border p-space-md sm:p-space-lg overflow-y-auto flex flex-col gap-space-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-space-md">
@@ -958,7 +958,7 @@ export function UsersPage() {
               <label htmlFor="student-account-uid" className="text-label-md text-text-muted">
                 {strings.users.linkAccountLabel}
               </label>
-              <div className="flex gap-space-sm">
+              <div className="flex flex-col sm:flex-row gap-space-sm">
                 <input
                   id="student-account-uid"
                   type="text"
@@ -966,13 +966,13 @@ export function UsersPage() {
                   value={accountUidInput}
                   onChange={(e) => setAccountUidInput(e.target.value)}
                   placeholder={strings.users.linkAccountPlaceholder}
-                  className="flex-1 min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                  className="flex-1 min-w-0 min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                 />
                 <button
                   type="button"
                   disabled={!canWrite || busyKey === `link-stu-${selectedStudent.id}`}
                   onClick={() => void handleSaveStudentAccount()}
-                  className="min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
+                  className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-md"
                 >
                   {strings.users.saveAccountLink}
                 </button>
@@ -992,7 +992,7 @@ export function UsersPage() {
           onClick={() => setSelectedTeacherId(null)}
         >
           <div
-            className="w-full max-w-md h-full bg-surface border-l border-border p-space-lg overflow-y-auto flex flex-col gap-space-lg"
+            className="w-full sm:max-w-md h-full bg-surface border-l border-border p-space-md sm:p-space-lg overflow-y-auto flex flex-col gap-space-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-space-md">
@@ -1025,7 +1025,7 @@ export function UsersPage() {
               <label htmlFor="teacher-account-uid" className="text-label-md text-text-muted">
                 {strings.users.linkAccountLabel}
               </label>
-              <div className="flex gap-space-sm">
+              <div className="flex flex-col sm:flex-row gap-space-sm">
                 <input
                   id="teacher-account-uid"
                   type="text"
@@ -1033,13 +1033,13 @@ export function UsersPage() {
                   value={accountUidInput}
                   onChange={(e) => setAccountUidInput(e.target.value)}
                   placeholder={strings.users.linkAccountPlaceholder}
-                  className="flex-1 min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+                  className="flex-1 min-w-0 min-h-touch px-space-sm py-space-xs rounded-control bg-background border border-border text-body-md text-text"
                 />
                 <button
                   type="button"
                   disabled={!canWrite || busyKey === `link-tch-${selectedTeacher.id}`}
                   onClick={() => void handleSaveTeacherAccount()}
-                  className="min-h-touch px-space-md py-space-xs rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-md"
+                  className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-md"
                 >
                   {strings.users.saveAccountLink}
                 </button>

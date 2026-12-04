@@ -333,7 +333,7 @@ export function CsvImportWizard({
 
       {/* Step 1: Download template */}
       {step === 1 ? (
-        <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-lg">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-lg">
           <div className="flex flex-col gap-space-xs">
             <h3 className="font-heading text-heading-md text-text">{strings.csv.step1.heading}</h3>
             <p className="text-body-md text-text-muted">{strings.csv.step1.help}</p>
@@ -365,20 +365,20 @@ export function CsvImportWizard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-space-md pt-space-sm border-t border-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md pt-space-sm border-t border-border">
             <button
               type="button"
               onClick={handleDownloadTemplate}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-sm text-label-lg transition-colors duration-state-change"
+              className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-sm text-label-lg transition-colors duration-state-change"
             >
-              <Download className="w-space-md h-space-md" aria-hidden="true" />
+              <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.csv.step1.downloadTemplate}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center gap-space-sm text-label-lg transition-colors duration-state-change"
+              className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-space-sm text-label-lg transition-colors duration-state-change"
             >
               <span>{strings.csv.step1.haveFileReady}</span>
             </button>
@@ -388,7 +388,7 @@ export function CsvImportWizard({
 
       {/* Step 2: Upload */}
       {step === 2 ? (
-        <section className="bg-surface border border-border rounded-card p-space-lg flex flex-col gap-space-lg">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col gap-space-lg">
           <div className="flex flex-col gap-space-xs">
             <h3 className="font-heading text-heading-md text-text">{strings.csv.step2.heading}</h3>
             <p className="text-body-md text-text-muted">{strings.csv.step2.help}</p>
@@ -411,7 +411,7 @@ export function CsvImportWizard({
             </div>
           ) : null}
 
-          <div className="border-2 border-dashed border-border rounded-card bg-background p-space-xl flex flex-col items-center justify-center gap-space-md text-center">
+          <div className="border-2 border-dashed border-border rounded-card bg-background p-space-lg sm:p-space-xl flex flex-col items-center justify-center gap-space-md text-center">
             <div className="w-space-xxl h-space-xxl rounded-pill bg-primary-soft text-primary flex items-center justify-center">
               <FileSpreadsheet className="w-space-lg h-space-lg" aria-hidden="true" />
             </div>
@@ -458,11 +458,11 @@ export function CsvImportWizard({
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-space-md pt-space-sm border-t border-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm sm:gap-space-md pt-space-sm border-t border-border">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-lg transition-colors duration-state-change"
+              className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-lg transition-colors duration-state-change"
             >
               {strings.common.back}
             </button>
@@ -471,7 +471,7 @@ export function CsvImportWizard({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-lg transition-colors duration-state-change"
+                className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-lg transition-colors duration-state-change"
               >
                 {strings.csv.step2.reviewPreview}
               </button>
@@ -515,7 +515,7 @@ export function CsvImportWizard({
               </span>
             </div>
 
-            <div className="inline-flex rounded-control border border-border bg-surface p-space-xs gap-space-xs">
+            <div className="flex sm:inline-flex w-full sm:w-auto rounded-control border border-border bg-surface p-space-xs gap-space-xs">
               {(['all', 'valid', 'problems'] as const).map((nextFilter) => {
                 const label =
                   nextFilter === 'all'
@@ -529,7 +529,7 @@ export function CsvImportWizard({
                     key={nextFilter}
                     type="button"
                     onClick={() => setFilter(nextFilter)}
-                    className={`px-space-sm py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
+                    className={`flex-1 sm:flex-none px-space-sm py-space-xs rounded-sm text-label-md transition-colors duration-state-change ${
                       active
                         ? 'bg-primary-soft text-primary'
                         : 'text-text-muted hover:text-text'
@@ -557,19 +557,19 @@ export function CsvImportWizard({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-background border-b border-border">
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.csv.step3.rowColumn}
                   </th>
                   {previewColumns.map((col) => (
                     <th
                       key={col.key}
                       scope="col"
-                      className="px-space-md py-space-sm text-label-md text-text-muted"
+                      className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap"
                     >
                       {col.label}
                     </th>
                   ))}
-                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                  <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                     {strings.csv.step3.problemColumn}
                   </th>
                 </tr>
@@ -640,14 +640,14 @@ export function CsvImportWizard({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-space-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-space-sm w-full sm:w-auto">
               {summary.problemCount > 0 ? (
                 <button
                   type="button"
                   onClick={() => handleDownloadErrorReport(summary.rows)}
-                  className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-sm text-label-lg transition-colors duration-state-change"
+                  className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-sm text-label-lg transition-colors duration-state-change"
                 >
-                  <Download className="w-space-md h-space-md" aria-hidden="true" />
+                  <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                   <span>{strings.csv.step3.downloadErrorReport}</span>
                 </button>
               ) : null}
@@ -656,9 +656,9 @@ export function CsvImportWizard({
                 type="button"
                 disabled={disabled || committing || summary.validCount === 0}
                 onClick={() => void handleConfirmImport()}
-                className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center gap-space-sm text-label-lg transition-colors duration-state-change"
+                className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled inline-flex items-center justify-center gap-space-sm text-label-lg transition-colors duration-state-change"
               >
-                <Upload className="w-space-md h-space-md" aria-hidden="true" />
+                <Upload className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                 <span>
                   {committing ? strings.csv.step3.importing : strings.csv.step3.importValidRows}
                 </span>
@@ -670,7 +670,7 @@ export function CsvImportWizard({
 
       {/* Step 4: Result matching A15 • Import result.png */}
       {step === 4 && commitResult ? (
-        <section className="bg-surface border border-border rounded-card p-space-xl flex flex-col gap-space-lg">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-xl flex flex-col gap-space-lg">
           <div className="flex items-center gap-space-sm">
             <CheckCircle2 className="w-space-lg h-space-lg text-success shrink-0" aria-hidden="true" />
             <h3 className="font-heading text-heading-md text-text">
@@ -711,14 +711,14 @@ export function CsvImportWizard({
             <p className="text-label-md text-text-muted">{strings.csv.step4.batchesNote}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-space-sm pt-space-sm border-t border-border">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-space-sm pt-space-sm border-t border-border">
             {commitResult.skippedCount > 0 ? (
               <button
                 type="button"
                 onClick={() => handleDownloadErrorReport(commitResult.errorRows)}
-                className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center gap-space-sm text-label-lg transition-colors duration-state-change"
+                className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-sm text-label-lg transition-colors duration-state-change"
               >
-                <Download className="w-space-md h-space-md" aria-hidden="true" />
+                <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                 <span>{strings.csv.step3.downloadErrorReport}</span>
               </button>
             ) : null}
@@ -726,7 +726,7 @@ export function CsvImportWizard({
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-lg transition-colors duration-state-change"
+              className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft text-label-lg transition-colors duration-state-change"
             >
               {strings.csv.step4.importAnother}
             </button>
@@ -735,7 +735,7 @@ export function CsvImportWizard({
               <button
                 type="button"
                 onClick={onDone}
-                className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-lg transition-colors duration-state-change"
+                className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover text-label-lg transition-colors duration-state-change"
               >
                 {doneLabel}
               </button>

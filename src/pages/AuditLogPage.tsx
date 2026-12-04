@@ -84,7 +84,7 @@ export function AuditLogPage() {
         subtitle={strings.auditLog.subtitle}
       />
 
-      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm flex flex-wrap items-end gap-space-md">
+      <div className="bg-surface border border-border rounded-card p-space-md shadow-sm grid grid-cols-1 sm:flex sm:flex-wrap sm:items-end gap-space-sm sm:gap-space-md">
         <div className="flex flex-col gap-space-xs">
           <label htmlFor="audit-category" className="text-label-md text-text-muted">
             {strings.auditLog.categoryLabel}
@@ -93,7 +93,7 @@ export function AuditLogPage() {
             id="audit-category"
             value={category}
             onChange={(e) => setCategory(e.target.value as AuditCategory)}
-            className="min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
+            className="w-full sm:w-auto min-h-touch px-space-md py-space-xs rounded-control bg-background border border-border text-body-md text-text"
           >
             <option value="all">{strings.auditLog.categories.all}</option>
             <option value="marks">{strings.auditLog.categories.marks}</option>
@@ -104,7 +104,7 @@ export function AuditLogPage() {
           </select>
         </div>
 
-        <div className="relative flex-1 min-w-0 max-w-md">
+        <div className="relative w-full sm:flex-1 min-w-0 sm:max-w-md">
           <Search
             className="w-space-md h-space-md text-text-muted absolute left-space-sm top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
@@ -130,19 +130,19 @@ export function AuditLogPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-muted-surface/60 border-b border-border">
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.auditLog.columns.time}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.auditLog.columns.actor}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.auditLog.columns.action}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.auditLog.columns.reason}
                 </th>
-                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted">
+                <th scope="col" className="px-space-md py-space-sm text-label-md text-text-muted whitespace-nowrap">
                   {strings.auditLog.columns.details}
                 </th>
               </tr>
@@ -164,7 +164,7 @@ export function AuditLogPage() {
                           minute: '2-digit',
                         })}
                       </td>
-                      <td className="px-space-md py-space-md">
+                      <td className="px-space-md py-space-md whitespace-nowrap">
                         <StatusChip label={strings.roles[entry.actorRole]} tone="muted" />
                       </td>
                       <td className="px-space-md py-space-md">
@@ -176,7 +176,7 @@ export function AuditLogPage() {
                       <td className="px-space-md py-space-md text-body-md text-text-muted">
                         {entry.reason ?? strings.common.dash}
                       </td>
-                      <td className="px-space-md py-space-md">
+                      <td className="px-space-md py-space-md whitespace-nowrap">
                         {hasDiff ? (
                           <button
                             type="button"

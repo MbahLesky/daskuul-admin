@@ -249,17 +249,17 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setShowRegisterForm((v) => !v)}
-              className="min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-text-muted hover:text-text hover:bg-muted-surface inline-flex items-center gap-space-xs text-label-md transition-colors duration-state-change"
+              className="flex-1 sm:flex-none min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-text-muted hover:text-text hover:bg-muted-surface inline-flex items-center justify-center gap-space-xs text-label-md transition-colors duration-state-change"
             >
-              <Plus className="w-space-md h-space-md" aria-hidden="true" />
+              <Plus className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.shell.registerAnotherSchool}</span>
             </button>
             <button
               type="button"
               onClick={() => navigate(isSetupDone ? '/report-cards' : '/setup')}
-              className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change"
+              className="flex-1 sm:flex-none min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-space-xs text-label-lg transition-colors duration-state-change"
             >
-              <FileText className="w-space-md h-space-md" aria-hidden="true" />
+              <FileText className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>
                 {isSetupDone ? strings.flows.openReportCards : strings.shell.openSetupWizard}
               </span>
@@ -330,18 +330,18 @@ export function DashboardPage() {
       />
 
       {/* 4 KPI Cards with icon badges and visual progress */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
-          <div className="flex items-center justify-between gap-space-sm">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-space-sm sm:gap-space-md">
+        <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-xs">
             <span className="text-label-md text-text-muted">{strings.dashboard.studentsKpi}</span>
             <div
-              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              className="w-space-lg h-space-lg sm:w-space-xl sm:h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
               <GraduationCap className="w-space-md h-space-md" />
             </div>
           </div>
-          <span className="font-heading text-heading-xl text-text tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-text tabular-nums">
             {activeStudentsCount}
           </span>
           <span className="text-label-md text-text-muted tabular-nums">
@@ -349,17 +349,17 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
-          <div className="flex items-center justify-between gap-space-sm">
+        <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-xs">
             <span className="text-label-md text-text-muted">{strings.dashboard.teachersKpi}</span>
             <div
-              className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
+              className="w-space-lg h-space-lg sm:w-space-xl sm:h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
               <Users className="w-space-md h-space-md" />
             </div>
           </div>
-          <span className="font-heading text-heading-xl text-text tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-text tabular-nums">
             {activeTeachersCount}
           </span>
           <span className="text-label-md text-text-muted">
@@ -367,19 +367,19 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
-          <div className="flex items-center justify-between gap-space-sm">
+        <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-xs">
             <span className="text-label-md text-text-muted">
               {strings.dashboard.attendanceTodayKpi}
             </span>
             <div
-              className="w-space-xl h-space-xl rounded-control bg-success-soft text-success flex items-center justify-center shrink-0"
+              className="w-space-lg h-space-lg sm:w-space-xl sm:h-space-xl rounded-control bg-success-soft text-success flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
               <ClipboardCheck className="w-space-md h-space-md" />
             </div>
           </div>
-          <span className="font-heading text-heading-xl text-text tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-text tabular-nums">
             {submittedTodayCount} / {expectedTodayCount}
           </span>
           <span className="text-label-md text-text-muted">
@@ -387,19 +387,19 @@ export function DashboardPage() {
           </span>
         </article>
 
-        <article className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-sm">
-          <div className="flex items-center justify-between gap-space-sm">
+        <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div className="flex items-center justify-between gap-space-xs">
             <span className="text-label-md text-text-muted">
               {strings.dashboard.marksSubmittedKpi}
             </span>
             <div
-              className="w-space-xl h-space-xl rounded-control bg-warning-soft text-warning flex items-center justify-center shrink-0"
+              className="w-space-lg h-space-lg sm:w-space-xl sm:h-space-xl rounded-control bg-warning-soft text-warning flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
               <Edit3 className="w-space-md h-space-md" />
             </div>
           </div>
-          <span className="font-heading text-heading-xl text-text tabular-nums">
+          <span className="font-heading text-heading-lg sm:text-heading-xl text-text tabular-nums">
             {matrixData.submittedPercent}%
           </span>
           <div className="flex flex-col gap-space-xs">
@@ -420,7 +420,7 @@ export function DashboardPage() {
 
       {/* Main Grid: Marks by class matrix (left 8 cols) + Needs attention (right 4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
-        <section className="lg:col-span-8 bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+        <section className="lg:col-span-8 bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md min-w-0">
           <div className="flex items-center justify-between gap-space-md">
             <h2 className="font-heading text-heading-md text-text">
               {strings.dashboard.marksByClassTitle}
@@ -443,14 +443,14 @@ export function DashboardPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-muted-surface/60 border-b border-border">
-                    <th scope="col" className="py-space-sm px-space-sm text-label-md text-text-muted">
+                    <th scope="col" className="py-space-sm px-space-sm text-label-md text-text-muted whitespace-nowrap">
                       {strings.marks.columns.className}
                     </th>
                     {topSubjects.map((sub) => (
                       <th
                         key={sub.id}
                         scope="col"
-                        className="py-space-sm px-space-sm text-label-md text-text-muted"
+                        className="py-space-sm px-space-sm text-label-md text-text-muted whitespace-nowrap"
                       >
                         {sub.name}
                       </th>
@@ -495,7 +495,7 @@ export function DashboardPage() {
         </section>
 
         {/* Needs attention right panel */}
-        <aside className="lg:col-span-4 bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+        <aside className="lg:col-span-4 bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
           <h2 className="font-heading text-heading-md text-text">
             {strings.dashboard.needsAttentionTitle}
           </h2>
@@ -559,7 +559,7 @@ export function DashboardPage() {
       </div>
 
       {/* Recent activity (human-readable labels instead of raw keys/paths) */}
-      <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+      <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
         <div className="flex items-center justify-between gap-space-md">
           <h2 className="font-heading text-heading-md text-text">
             {strings.dashboard.recentActivityTitle}

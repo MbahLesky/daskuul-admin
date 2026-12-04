@@ -89,7 +89,7 @@ export function SettingsPage() {
       />
 
       {workspace.school ? (
-        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-lg">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-lg">
           <div className="flex flex-col gap-space-xs">
             <h2 className="font-heading text-heading-md text-text">
               {strings.schoolSettings.title}
@@ -210,7 +210,7 @@ export function SettingsPage() {
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSaveSettings()}
-                className="min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg"
+                className="w-full sm:w-auto min-h-touch px-space-lg py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover disabled:bg-primary-disabled text-label-lg"
               >
                 {saving ? strings.common.saving : strings.schoolSettings.saveButton}
               </button>
@@ -220,7 +220,7 @@ export function SettingsPage() {
       ) : null}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
           <div className="flex items-start gap-space-sm">
             <div
               className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
@@ -228,7 +228,7 @@ export function SettingsPage() {
             >
               <Palette className="w-space-md h-space-md" />
             </div>
-            <div className="flex flex-col gap-space-xs">
+            <div className="flex flex-col gap-space-xs min-w-0">
               <h2 className="font-heading text-heading-md text-text">{strings.theme.label}</h2>
               <p className="text-body-md text-text-muted">{strings.theme.description}</p>
             </div>
@@ -238,7 +238,7 @@ export function SettingsPage() {
           </div>
         </section>
 
-        <section className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md">
+        <section className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
           <div className="flex items-start gap-space-sm">
             <div
               className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
@@ -246,12 +246,12 @@ export function SettingsPage() {
             >
               <UserCircle className="w-space-md h-space-md" />
             </div>
-            <div className="flex flex-col gap-space-xs">
+            <div className="flex flex-col gap-space-xs min-w-0">
               <h2 className="font-heading text-heading-md text-text">
                 {strings.shell.accountSectionTitle}
               </h2>
-              <p className="text-body-medium text-text">{profile?.displayName ?? ''}</p>
-              <p className="text-label-md text-text-muted">{profile?.email ?? ''}</p>
+              <p className="text-body-medium text-text truncate">{profile?.displayName ?? ''}</p>
+              <p className="text-label-md text-text-muted truncate">{profile?.email ?? ''}</p>
               {useEmulators ? (
                 <p className="text-label-md text-text-muted">{strings.common.emulatorMode}</p>
               ) : null}

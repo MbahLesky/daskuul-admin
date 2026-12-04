@@ -102,6 +102,8 @@ export const strings = {
     switchSchool: 'Switch school',
     schoolsHeading: 'Your schools',
     platformAdminBadge: 'Platform admin',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
     sections: {
       overview: 'Overview',
       dailyWork: 'Daily school',

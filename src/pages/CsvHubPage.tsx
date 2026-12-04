@@ -341,29 +341,29 @@ export function CsvHubPage() {
         title={strings.csv.pageTitle}
         subtitle={strings.csv.pageSubtitle}
         actions={
-          <div className="inline-flex rounded-control border border-border bg-surface p-space-xs gap-space-xs">
+          <div className="flex sm:inline-flex w-full sm:w-auto rounded-control border border-border bg-surface p-space-xs gap-space-xs">
             <button
               type="button"
               onClick={() => handleSelectTab('import')}
-              className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
+              className={`flex-1 sm:flex-none min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center justify-center gap-space-xs text-label-lg transition-colors duration-state-change ${
                 activeTab === 'import'
                   ? 'bg-primary text-on-primary'
                   : 'text-text-muted hover:text-text'
               }`}
             >
-              <Upload className="w-space-md h-space-md" aria-hidden="true" />
+              <Upload className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.csv.importTab}</span>
             </button>
             <button
               type="button"
               onClick={() => handleSelectTab('export')}
-              className={`min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center gap-space-xs text-label-lg transition-colors duration-state-change ${
+              className={`flex-1 sm:flex-none min-h-touch px-space-md py-space-xs rounded-sm inline-flex items-center justify-center gap-space-xs text-label-lg transition-colors duration-state-change ${
                 activeTab === 'export'
                   ? 'bg-primary text-on-primary'
                   : 'text-text-muted hover:text-text'
               }`}
             >
-              <Download className="w-space-md h-space-md" aria-hidden="true" />
+              <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
               <span>{strings.csv.exportTab}</span>
             </button>
           </div>
@@ -433,7 +433,7 @@ export function CsvHubPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
             {/* 1. Class results export */}
-            <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col justify-between gap-space-md">
+            <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col justify-between gap-space-md">
               <div className="flex flex-col gap-space-md">
                 <div className="flex items-start gap-space-sm">
                   <div className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0">
@@ -540,7 +540,7 @@ export function CsvHubPage() {
             </article>
 
             {/* 2. Attendance export */}
-            <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col justify-between gap-space-md">
+            <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col justify-between gap-space-md">
               <div className="flex flex-col gap-space-md">
                 <div className="flex items-start gap-space-sm">
                   <div className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0">
@@ -592,7 +592,7 @@ export function CsvHubPage() {
             </article>
 
             {/* 3. Link codes export */}
-            <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col justify-between gap-space-md">
+            <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col justify-between gap-space-md">
               <div className="flex items-start gap-space-sm">
                 <div className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0">
                   <FileSpreadsheet className="w-space-md h-space-md" aria-hidden="true" />
@@ -623,7 +623,7 @@ export function CsvHubPage() {
             </article>
 
             {/* 4. Students & teachers rosters export */}
-            <article className="bg-surface border border-border rounded-card p-space-lg flex flex-col justify-between gap-space-md">
+            <article className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg flex flex-col justify-between gap-space-md">
               <div className="flex items-start gap-space-sm">
                 <div className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0">
                   <FileSpreadsheet className="w-space-md h-space-md" aria-hidden="true" />
@@ -638,13 +638,13 @@ export function CsvHubPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-space-sm">
+              <div className="flex flex-col sm:flex-row gap-space-sm">
                 <button
                   type="button"
                   onClick={handleExportStudents}
                   className="flex-1 min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-md"
                 >
-                  <Download className="w-space-md h-space-md" aria-hidden="true" />
+                  <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                   <span>{strings.csv.exports.downloadStudents}</span>
                 </button>
                 <button
@@ -652,7 +652,7 @@ export function CsvHubPage() {
                   onClick={handleExportTeachers}
                   className="flex-1 min-h-touch px-space-md py-space-sm rounded-control bg-surface border border-border text-primary hover:bg-primary-soft inline-flex items-center justify-center gap-space-xs text-label-md"
                 >
-                  <Download className="w-space-md h-space-md" aria-hidden="true" />
+                  <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
                   <span>{strings.csv.exports.downloadTeachers}</span>
                 </button>
               </div>

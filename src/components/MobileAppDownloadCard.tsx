@@ -29,10 +29,10 @@ export function MobileAppDownloadCard({
   return (
     <section
       aria-label={strings.mobileApp.title}
-      className="bg-surface border border-border rounded-card p-space-lg shadow-sm flex flex-col gap-space-md"
+      className="bg-surface border border-border rounded-card p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md"
     >
       <div className="flex flex-wrap items-start justify-between gap-space-sm">
-        <div className="flex items-start gap-space-sm min-w-0">
+        <div className="flex items-start gap-space-sm min-w-0 flex-1">
           <div
             className="w-space-xl h-space-xl rounded-control bg-primary-soft text-primary flex items-center justify-center shrink-0"
             aria-hidden="true"
@@ -68,11 +68,11 @@ export function MobileAppDownloadCard({
         </ol>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-space-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
         <a
           href={downloadUrl}
           download={ANDROID_APK_FILENAME}
-          className="flex-1 min-h-touch px-space-md py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-pressed text-label-lg transition-colors duration-state-change inline-flex items-center justify-center gap-space-sm whitespace-nowrap"
+          className="sm:flex-1 min-h-touch px-space-md py-space-sm rounded-control bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-pressed text-label-lg transition-colors duration-state-change inline-flex items-center justify-center gap-space-sm text-center"
         >
           <Download className="w-space-md h-space-md shrink-0" aria-hidden="true" />
           <span>{strings.mobileApp.downloadButton}</span>
